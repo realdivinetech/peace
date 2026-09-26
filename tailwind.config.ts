@@ -9,37 +9,37 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        cream: "#FBF7F2",
-        ivory: "#F5EEE6",
+        cream: "#FDF3F7",
+        ivory: "#FBE8F0",
         gold: {
-          DEFAULT: "#C9A961",
-          soft: "#E2CFA0",
-          deep: "#A88A47",
+          DEFAULT: "#A80090",
+          soft: "#F3B9D8",
+          deep: "#7C0068",
         },
         purple: {
-          50: "#FAF7FF",
-          100: "#F1EBFD",
-          200: "#E4D8FB",
-          300: "#CFBAF6",
-          400: "#B192ED",
-          500: "#8E65E0",
-          600: "#6E43C9",
-          700: "#5531A3",
-          800: "#3E2278",
-          900: "#2A1654",
-          950: "#180B34",
+          50: "#FEF5FB",
+          100: "#FCE4F3",
+          200: "#F9CFE8",
+          300: "#F3A8D3",
+          400: "#E66FBA",
+          500: "#D1339F",
+          600: "#A80090",
+          700: "#870074",
+          800: "#6B005C",
+          900: "#520047",
+          950: "#330029",
         },
         lavender: {
-          DEFAULT: "#E0D2FB",
-          soft: "#EDE5FB",
-          deep: "#BFA9F5",
+          DEFAULT: "#F9D4EC",
+          soft: "#FCE9F5",
+          deep: "#F2A9DA",
         },
         lilac: {
-          DEFAULT: "#C8B6EA",
-          soft: "#DCCFEF",
+          DEFAULT: "#F5C2E4",
+          soft: "#FADCF0",
         },
-        wine: "#4A1942",
-        ink: "#1A0F2E",
+        wine: "#5C0050",
+        ink: "#2B0023",
       },
       fontFamily: {
         sans: [
@@ -69,10 +69,10 @@ const config: Config = {
         ],
       },
       boxShadow: {
-        soft: "0 10px 40px -15px rgba(42, 22, 84, 0.25)",
-        romantic: "0 20px 60px -20px rgba(85, 49, 163, 0.4)",
-        glow: "0 0 40px rgba(201, 169, 97, 0.18)",
-        card: "0 4px 24px -8px rgba(42, 22, 84, 0.18)",
+        soft: "0 10px 40px -15px rgba(82, 0, 71, 0.25)",
+        romantic: "0 20px 60px -20px rgba(135, 0, 116, 0.4)",
+        glow: "0 0 40px rgba(168, 0, 144, 0.18)",
+        card: "0 4px 24px -8px rgba(82, 0, 71, 0.18)",
       },
       keyframes: {
         float: {
@@ -105,11 +105,11 @@ const config: Config = {
       },
       backgroundImage: {
         "purple-gradient":
-          "linear-gradient(135deg, #2A1654 0%, #3E2278 40%, #5531A3 75%, #6E43C9 100%)",
+          "linear-gradient(135deg, #330029 0%, #6B005C 40%, #870074 75%, #A80090 100%)",
         "soft-gradient":
-          "radial-gradient(1200px 600px at 10% -10%, rgba(177, 146, 237, 0.35), transparent 60%), radial-gradient(900px 500px at 110% 10%, rgba(226, 207, 160, 0.25), transparent 55%), linear-gradient(180deg, #FBF7F2 0%, #F1EBFD 100%)",
+          "radial-gradient(1200px 600px at 10% -10%, rgba(230, 111, 186, 0.35), transparent 60%), radial-gradient(900px 500px at 110% 10%, rgba(243, 185, 216, 0.4), transparent 55%), linear-gradient(180deg, #FDF3F7 0%, #FCE7F4 100%)",
         "night-gradient":
-          "radial-gradient(900px 600px at 50% 0%, rgba(177, 146, 237, 0.25), transparent 60%), linear-gradient(180deg, #180B34 0%, #2A1654 55%, #3E2278 100%)",
+          "radial-gradient(900px 600px at 50% 0%, rgba(230, 111, 186, 0.25), transparent 60%), linear-gradient(180deg, #330029 0%, #520047 55%, #6B005C 100%)",
       },
       letterSpacing: {
         romantic: "0.14em",

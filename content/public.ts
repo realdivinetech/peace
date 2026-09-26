@@ -1,20 +1,21 @@
 import type { MediaAsset, PublicConfig } from "./types";
 
-const CLOUD = "your-cloud-name";
+const CLOUD = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ?? "";
 
 /**
- * Builds a Cloudinary delivery URL plus the intrinsic dimensions that URL was
- * generated at, so `next/image` can reserve space and build a srcset. The real
- * aspect ratio of a swapped-in photo is still respected at render time.
+ * Builds a Cloudinary delivery URL cropped to an exact box, plus the intrinsic
+ * dimensions that box was generated at, so `next/image` can reserve space.
+ *
+ * - `g_auto` asks Cloudinary to choose a crop that keeps the subject in frame.
+ * - `sanitize` strips EXIF/GPS metadata before delivery.
  */
 const pub = (
-  folder: string,
-  file: string,
-  w = 1200,
-  h = 1500,
+  publicId: string,
+  w: number,
+  h: number,
   q = 80
 ): MediaAsset => ({
-  src: `https://res.cloudinary.com/${CLOUD}/image/upload/w_${w},q_${q},f_auto,fl_progressive.sanitize/birthday-site/${folder}/${file}`,
+  src: `https://res.cloudinary.com/${CLOUD}/image/upload/w_${w},h_${h},c_fill,g_auto,q_${q},f_auto,fl_progressive.sanitize/${publicId}`,
   width: w,
   height: h,
 });
@@ -33,8 +34,8 @@ export const publicContent: PublicConfig = {
     ctaPrimary: "Take A Look",
     ctaSecondary: "Keep Scrolling",
     portrait: {
-      ...pub("public/photos", "hero-portrait.jpg", 900, 1125, 82),
-      alt: "A portrait, for your birthday.",
+      ...pub("birthday-card", 900, 1125, 85),
+      alt: "Your birthday card.",
     },
   },
   slideshow: {
@@ -44,37 +45,37 @@ export const publicContent: PublicConfig = {
   publicPhotos: [
     {
       id: "p1",
-      ...pub("public/photos", "smile-01.jpg"),
+      ...pub("IMG-20251104-WA0018", 1200, 1500),
       alt: "A smile that takes up the whole frame.",
       caption: "Straight out of a good day.",
     },
     {
       id: "p2",
-      ...pub("public/photos", "smile-02.jpg"),
+      ...pub("IMG-20251228-WA0014", 1200, 1500),
       alt: "A candid one that still looks good.",
       caption: "No one warned you I was taking this.",
     },
     {
       id: "p3",
-      ...pub("public/photos", "smile-03.jpg"),
+      ...pub("IMG-20251009-WA0016", 1200, 1500),
       alt: "A quieter one.",
       caption: "The quiet version of you.",
     },
     {
       id: "p4",
-      ...pub("public/photos", "smile-04.jpg"),
+      ...pub("IMG-20251010-WA0028", 1200, 1500),
       alt: "This one deserves a frame.",
       caption: "Look at this face.",
     },
     {
       id: "p5",
-      ...pub("public/photos", "smile-05.jpg"),
+      ...pub("IMG-20250824-WA0076", 1200, 1500),
       alt: "Laughing the way only you laugh.",
       caption: "Laughter that rearranges the room.",
     },
     {
       id: "p6",
-      ...pub("public/photos", "smile-06.jpg"),
+      ...pub("IMG-20251010-WA0021", 1200, 1500),
       alt: "The camera barely caught this one.",
       caption: "Barely caught, kept anyway.",
     },
@@ -90,7 +91,7 @@ export const publicContent: PublicConfig = {
       title: "That one time you said you weren't hungry",
       body:
         "You looked at the plate like you had never seen food before in your entire life. Then ordered your own. Then finished mine. We will never speak of this again except every single time I want to make you laugh.",
-      image: pub("public/funny-moments", "not-hungry.jpg", 800, 600),
+      image: pub("IMG-20260104-WA0016", 800, 600),
       imageAlt: "An empty plate that tells a full story.",
     },
     {
@@ -99,7 +100,7 @@ export const publicContent: PublicConfig = {
       title: "Your reaction when the movie did the thing",
       body:
         "I knew you would react that way, and I still was not prepared. You made the exact sound you always make and I laughed so hard I nearly missed the scene. If they sold your facial expression as a mug, I would buy twelve.",
-      image: pub("public/funny-moments", "movie-reaction.jpg", 800, 600),
+      image: pub("IMG-20250918-WA0034", 800, 600),
       imageAlt: "A screenshot that should be in a museum.",
     },
     {
@@ -108,7 +109,7 @@ export const publicContent: PublicConfig = {
       title: "The face you make when you lose to a child's game",
       body:
         "You stared at the board. You stared at the rules. You re-read the instructions. You still lost. And then you blamed the chair. I would like to formally submit this as Exhibit A in the 'the chair did nothing' court.",
-      image: pub("public/funny-moments", "losing-face.jpg", 800, 600),
+      image: pub("IMG-20250918-WA0031", 800, 600),
       imageAlt: "Determination mixed with betrayal.",
     },
     {

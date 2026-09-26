@@ -11,7 +11,7 @@ export default function FinalMessage() {
         className="absolute inset-0 -z-10"
         style={{
           background:
-            "radial-gradient(ellipse at 50% 0%, rgba(177, 146, 237, 0.25) 0%, transparent 55%), radial-gradient(ellipse at 50% 100%, rgba(201, 169, 97, 0.18) 0%, transparent 55%)",
+            "radial-gradient(ellipse at 50% 0%, rgba(230, 111, 186, 0.25) 0%, transparent 55%), radial-gradient(ellipse at 50% 100%, rgba(168, 0, 144, 0.18) 0%, transparent 55%)",
         }}
       />
 
@@ -65,7 +65,7 @@ export default function FinalMessage() {
                 fontSize: "clamp(3.25rem, 10vw, 7rem)",
                 lineHeight: 1.02,
                 background:
-                  "linear-gradient(135deg, #5531A3 0%, #8E65E0 45%, #C9A961 100%)",
+                  "linear-gradient(135deg, #870074 0%, #D1339F 45%, #A80090 100%)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",

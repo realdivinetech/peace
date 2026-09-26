@@ -11,7 +11,7 @@ export default function MemoryTimeline({ moments }: MemoryTimelineProps) {
         className="absolute left-2.5 sm:left-4 top-2 bottom-2 w-px"
         style={{
           background:
-            "linear-gradient(180deg, #C9A961 0%, #B192ED 50%, #5531A3 100%)",
+            "linear-gradient(180deg, #A80090 0%, #E66FBA 50%, #870074 100%)",
         }}
         aria-hidden="true"
       />

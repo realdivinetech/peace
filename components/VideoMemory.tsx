@@ -21,7 +21,12 @@ export default function VideoMemory({ videos }: VideoMemoryProps) {
             key={video.id}
             className="group relative rounded-2xl overflow-hidden bg-purple-900 shadow-card border border-purple-200/50"
           >
-            <div className="relative aspect-video">
+            <div
+              className="relative"
+              style={{
+                aspectRatio: `${video.poster.width} / ${video.poster.height}`,
+              }}
+            >
               {!isPlaying ? (
                 <button
                   type="button"

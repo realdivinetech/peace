@@ -1,30 +1,58 @@
 import type { MediaAsset, PrivateConfig } from "./types";
 
-const CLOUD = "your-cloud-name";
+const CLOUD = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ?? "";
 
 /**
- * Private media lives in a non-public Cloudinary folder. The URLs are still
- * built here as a single place to point at real assets; swap these helpers for
- * `signPrivateImageUrl` / `signPrivateVideoUrl` from `lib/cloudinary.ts` once
- * CLOUDINARY_API_SECRET is configured and true signed delivery is wanted.
+ * Crop to an exact box. Used where a container fixes the aspect ratio.
+ * `g_auto` keeps the subject in frame; `sanitize` strips EXIF/GPS metadata.
  */
 const pvt = (
-  folder: string,
-  file: string,
-  w = 1400,
-  h = 1750,
+  publicId: string,
+  w: number,
+  h: number,
   q = 82
 ): MediaAsset => ({
-  src: `https://res.cloudinary.com/${CLOUD}/image/upload/w_${w},q_${q},f_auto,fl_progressive.sanitize/birthday-site/private/${folder}/${file}`,
+  src: `https://res.cloudinary.com/${CLOUD}/image/upload/w_${w},h_${h},c_fill,g_auto,q_${q},f_auto,fl_progressive.sanitize/${publicId}`,
   width: w,
   height: h,
 });
 
-const videoUrl = (folder: string, file: string) =>
-  `https://res.cloudinary.com/${CLOUD}/video/upload/q_auto,f_auto/birthday-site/private/${folder}/${file}`;
+/**
+ * Scale to a target width while keeping the photo's own aspect ratio.
+ * The story/masonry layouts reserve space from these numbers, so they must
+ * match what Cloudinary actually returns for a width-only request.
+ *
+ * `sw` / `sh` are the source dimensions.
+ */
+const pvtFit = (
+  publicId: string,
+  sw: number,
+  sh: number,
+  w = 1200,
+  q = 82
+): MediaAsset => ({
+  src: `https://res.cloudinary.com/${CLOUD}/image/upload/w_${w},q_${q},f_auto,fl_progressive.sanitize/${publicId}`,
+  width: w,
+  height: Math.round((w * sh) / sw),
+});
 
-const audioUrl = (file: string) =>
-  `https://res.cloudinary.com/${CLOUD}/video/upload/q_auto,f_auto/birthday-site/private/music/${file}`;
+const videoUrl = (publicId: string) =>
+  `https://res.cloudinary.com/${CLOUD}/video/upload/q_auto,f_auto/${publicId}`;
+
+/**
+ * First frame of a video, at the video's own aspect ratio, so the player
+ * container can size itself from the poster instead of assuming 16:9.
+ */
+const videoPoster = (
+  publicId: string,
+  sw: number,
+  sh: number,
+  w = 800
+): MediaAsset => ({
+  src: `https://res.cloudinary.com/${CLOUD}/video/upload/so_0,w_${w},q_70,f_jpg/${publicId}`,
+  width: w,
+  height: Math.round((w * sh) / sw),
+});
 
 export const privateContent: PrivateConfig = {
   intro: {
@@ -50,7 +78,7 @@ export const privateContent: PrivateConfig = {
             "I didn't say anything. I told myself it was nothing. I told myself I was being dramatic. I told myself a lot of things that were not true, because it felt safer than admitting you had rearranged something inside me in the space of a single ordinary afternoon.",
           ],
           image: {
-            ...pvt("our-story", "chapter-01-meeting.jpg"),
+            ...pvtFit("IMG-20250817-WA0016", 810, 1080),
             alt: "A photograph from around the time we first met.",
             caption: "I didn't know yet that the day would matter.",
           },
@@ -107,7 +135,7 @@ export const privateContent: PrivateConfig = {
             text: "Some stories begin loudly. Ours became beautiful quietly.",
           },
           image: {
-            ...pvt("our-story", "chapter-02-beginning.jpg"),
+            ...pvtFit("IMG-20251009-WA0013", 1920, 2560),
             alt: "An early photograph of the two of us.",
             caption: "Before I called you mine. Before I knew how.",
           },
@@ -130,21 +158,21 @@ export const privateContent: PrivateConfig = {
           photos: [
             {
               id: "lt-1",
-              ...pvt("the-little-things", "photo-01.jpg"),
+              ...pvtFit("IMG-20251104-WA0017", 1920, 2560),
               alt: "A small, perfect ordinary moment.",
               caption: "My favourite kind of memory.",
               category: "random",
             },
             {
               id: "lt-2",
-              ...pvt("the-little-things", "photo-02.jpg"),
+              ...pvtFit("IMG-20251104-WA0016", 1920, 2560),
               alt: "A candid nobody was ready for.",
               caption: "You had no idea I was looking.",
               category: "random",
             },
             {
               id: "lt-3",
-              ...pvt("the-little-things", "photo-03.jpg"),
+              ...pvtFit("IMG-20251009-WA0019", 1920, 2560),
               alt: "An ordinary day that I still think about.",
               caption: "You were tired. You were beautiful.",
               category: "random",
@@ -169,21 +197,21 @@ export const privateContent: PrivateConfig = {
           photos: [
             {
               id: "lb-1",
-              ...pvt("last-birthday", "photo-01.jpg"),
+              ...pvtFit("IMG-20251228-WA0012", 1920, 2560),
               alt: "A photograph from last year's birthday.",
               caption: "One year ago today.",
               category: "last-birthday",
             },
             {
               id: "lb-2",
-              ...pvt("last-birthday", "photo-02.jpg"),
+              ...pvtFit("IMG-20251228-WA0016", 1920, 2560),
               alt: "A happy face from last year's celebration.",
               caption: "That smile hasn't changed.",
               category: "last-birthday",
             },
             {
               id: "lb-3",
-              ...pvt("last-birthday", "photo-03.jpg"),
+              ...pvtFit("IMG-20251212-WA0028", 810, 1080),
               alt: "A moment I wish I could live twice.",
               caption: "If I could press rewind on any day.",
               category: "last-birthday",
@@ -210,42 +238,42 @@ export const privateContent: PrivateConfig = {
           photos: [
             {
               id: "r1",
-              ...pvt("moments-to-relive", "photo-01.jpg"),
+              ...pvtFit("IMG-20250928-WA0110", 1927, 2560),
               alt: "One of my favourite days with you.",
               caption: "I could describe every second.",
-              category: "relive",
+              category: "random",
             },
             {
               id: "r2",
-              ...pvt("moments-to-relive", "photo-02.jpg"),
+              ...pvtFit("IMG-20250914-WA0016", 1920, 2560),
               alt: "A small moment I keep returning to.",
               caption: "I almost didn't take this. Thank God I did.",
-              category: "relive",
+              category: "random",
             },
             {
               id: "r3",
-              ...pvt("moments-to-relive", "photo-03.jpg"),
+              ...pvtFit("IMG-20251228-WA0013", 1920, 2560),
               alt: "The two of us, somewhere I wish we still were.",
               caption: "Us.",
               category: "us",
             },
             {
               id: "r4",
-              ...pvt("moments-to-relive", "photo-04.jpg"),
+              ...pvtFit("IMG-20250824-WA0055", 1080, 810),
               alt: "A funny moment I would never delete.",
               caption: "You have never been more you than you were in this exact frame.",
               category: "funny",
             },
             {
               id: "r5",
-              ...pvt("moments-to-relive", "photo-05.jpg"),
+              ...pvtFit("IMG-20250914-WA0020", 1920, 2560),
               alt: "A quiet photograph that means everything.",
               caption: "Before anyone else was awake.",
               category: "relive",
             },
             {
               id: "r6",
-              ...pvt("moments-to-relive", "photo-06.jpg"),
+              ...pvtFit("IMG-20251104-WA0015", 1920, 2560),
               alt: "One of my favourite versions of us.",
               caption: "I want a thousand more just like this.",
               category: "us",
@@ -256,16 +284,16 @@ export const privateContent: PrivateConfig = {
               id: "v1",
               title: "That moment",
               caption: "I replayed this for a week straight.",
-              src: videoUrl("videos", "moment-01.mp4"),
-              poster: pvt("videos", "moment-01-poster.jpg", 1000, 562, 70),
+              src: videoUrl("VID-20260104-WA0015"),
+              poster: videoPoster("VID-20260104-WA0015", 720, 1280),
               durationLabel: "0:22",
             },
             {
               id: "v2",
               title: "You laughing",
               caption: "My favourite sound on purpose.",
-              src: videoUrl("videos", "moment-02.mp4"),
-              poster: pvt("videos", "moment-02-poster.jpg", 1000, 562, 70),
+              src: videoUrl("VID-20260104-WA0018"),
+              poster: videoPoster("VID-20260104-WA0018", 720, 1280),
               durationLabel: "0:31",
             },
           ],
@@ -426,7 +454,7 @@ export const privateContent: PrivateConfig = {
     closing:
       "— written slowly, rewritten three times, and meant every single word of it.",
     media: {
-      ...pvt("final", "final-photo.jpg", 1600, 1125, 85),
+      ...pvtFit("IMG-20260111-WA0011", 810, 1080, 1600),
       type: "image",
       alt: "The last photograph of us that I will include today. For now.",
     },
@@ -434,7 +462,7 @@ export const privateContent: PrivateConfig = {
   music: {
     title: "Our Song",
     artist: "Someone",
-    src: audioUrl("our-song.mp3"),
+    src: "",
     callToAction: "Tap to begin our song",
   },
   footerNote:

@@ -106,6 +106,10 @@ export default function MusicPlayer() {
 
   const handleClose = useCallback(() => setExpanded(false), [setExpanded]);
 
+  // No track configured yet: hide the whole player instead of showing a pill
+  // that expands into a card which can never actually play anything.
+  if (!music.src) return null;
+
   return (
     <>
       <audio ref={audioRef} src={music.src} loop preload="auto" />

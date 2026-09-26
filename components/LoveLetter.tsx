@@ -10,7 +10,7 @@ export default function LoveLetter() {
         className="absolute inset-0 opacity-[0.15]"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 20% 10%, #C9A961 0%, transparent 40%), radial-gradient(circle at 80% 90%, #B192ED 0%, transparent 45%)",
+            "radial-gradient(circle at 20% 10%, #A80090 0%, transparent 40%), radial-gradient(circle at 80% 90%, #E66FBA 0%, transparent 45%)",
         }}
       />
       <div
@@ -27,7 +27,7 @@ export default function LoveLetter() {
           <style>{`
             .love-letter-content ::selection {
               background-color: rgba(201, 169, 97, 0.4);
-              color: #FBF7F2;
+              color: #FDF3F7;
             }
           `}</style>
           <div className="love-letter-content">
