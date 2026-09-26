@@ -36,6 +36,12 @@ export default function cloudinaryLoader({
   const segments = url.pathname.split("/").filter(Boolean);
   const uploadIndex = segments.indexOf("upload");
   if (uploadIndex === -1 || uploadIndex === segments.length - 1) return src;
+  if (uploadIndex === 0) return src;
+
+  // Only `image` delivery is a responsive pipeline. Video posters, audio and
+  // raw files carry their own extraction flags (`so_0`, `f_jpg`, …) that must
+  // survive untouched — rewriting them for a width variant breaks the URL.
+  if (segments[uploadIndex - 1] !== "image") return src;
 
   // `.../<cloud-name>/<type>/upload/<transforms?>/<public-id>`
   const prefix = segments.slice(0, uploadIndex + 1).join("/");
