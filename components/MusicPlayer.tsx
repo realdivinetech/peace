@@ -3,13 +3,18 @@
 import { useCallback, useEffect, useRef } from "react";
 import { Music, Play, Pause, X, Volume2 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { privateContent } from "@/content/private";
+import type { MusicConfig } from "@/content/types";
 import { useMusic } from "./MusicContext";
 
-const { music } = privateContent;
+interface MusicPlayerProps {
+  // Passed in rather than imported so this component never pulls
+  // `content/private` into a bundle it does not belong to.
+  music: MusicConfig;
+}
 
-export default function MusicPlayer() {
+export default function MusicPlayer({ music }: MusicPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const prevSrcRef = useRef(music.src);
   const shouldReduceMotion = useReducedMotion();
   const { playing, started, expanded, setPlaying, setStarted, setExpanded } =
     useMusic();
@@ -59,6 +64,17 @@ export default function MusicPlayer() {
       setExpanded(true);
     }
   }, [startPlayback, setExpanded]);
+
+  // The shared playback state survives client-side navigation, so arriving on
+  // a page with a different track would otherwise inherit `started` from the
+  // previous one and never auto-start. Re-arm whenever the track changes.
+  useEffect(() => {
+    if (prevSrcRef.current === music.src) return;
+    prevSrcRef.current = music.src;
+    setStarted(false);
+    setPlaying(false);
+    setExpanded(false);
+  }, [music.src, setStarted, setPlaying, setExpanded]);
 
   useEffect(() => {
     if (started) return;

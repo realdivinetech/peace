@@ -459,10 +459,11 @@ export const privateContent: PrivateConfig = {
       alt: "The last photograph of us that I will include today. For now.",
     },
   },
+  // The two-of-us track. Only ever loaded on the authenticated /our-story route.
   music: {
-    title: "Our Song",
-    artist: "Someone",
-    src: "",
+    title: "For Life",
+    artist: "Moses Bliss",
+    src: `https://res.cloudinary.com/${CLOUD}/video/upload/f_mp3,q_auto/for-life.mp3`,
     callToAction: "Tap to begin our song",
   },
   footerNote:

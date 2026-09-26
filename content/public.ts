@@ -167,6 +167,13 @@ export const publicContent: PublicConfig = {
     toggleShowLabel: "Show password",
     toggleHideLabel: "Hide password",
   },
+  // The everyone-facing track. Plays for any visitor on the public page.
+  music: {
+    title: "Your Love",
+    artist: "Moses Bliss feat. Chandler Moore",
+    src: `https://res.cloudinary.com/${CLOUD}/video/upload/f_mp3,q_auto/your-love.mp3`,
+    callToAction: "Tap for music",
+  },
 };
 
 export default publicContent;

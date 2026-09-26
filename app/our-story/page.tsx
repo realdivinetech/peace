@@ -182,7 +182,7 @@ export default async function OurStoryPage() {
         </footer>
       </div>
 
-      <MusicPlayer />
+      <MusicPlayer music={privateContent.music} />
     </PrivateStoryApp>
   );
 }

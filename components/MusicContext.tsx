@@ -11,8 +11,9 @@ import { createContext, useContext, useState, type ReactNode } from "react";
  * the context free of private data is what stops the private story text and
  * media URLs from being shipped to public routes (AC-11 / NFR-4).
  *
- * The audio element itself lives in `MusicPlayer`, which is only rendered on the
- * authenticated `/our-story` route.
+ * The audio element itself lives in `MusicPlayer`, which receives its track as
+ * a prop — `publicContent.music` on `/`, `privateContent.music` on
+ * `/our-story` — so no module here ever imports the story content directly.
  */
 export type MusicContextValue = {
   playing: boolean;

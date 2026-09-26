@@ -184,6 +184,7 @@ export interface PublicConfig {
     cta: string;
   };
   unlockGate: UnlockGateContent;
+  music: MusicConfig;
 }
 
 export interface PrivateConfig {

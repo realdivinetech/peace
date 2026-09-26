@@ -4,6 +4,7 @@ import PhotoSlideshow from "@/components/PhotoSlideshow";
 import FunnyMoments from "@/components/FunnyMoments";
 import FavoriteThings from "@/components/FavoriteThings";
 import PrivateTeaser from "@/components/PrivateTeaser";
+import MusicPlayer from "@/components/MusicPlayer";
 import { publicContent } from "@/content/public";
 
 export const metadata: Metadata = {
@@ -28,6 +29,8 @@ export default function Home() {
       <FavoriteThings />
 
       <PrivateTeaser />
+
+      <MusicPlayer music={publicContent.music} />
     </div>
   );
 }
