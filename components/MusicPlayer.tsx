@@ -36,20 +36,51 @@ export default function MusicPlayer() {
     ? { duration: 0 }
     : { type: "spring" as const, stiffness: 380, damping: 30 };
 
-  // Browsers only permit audible playback after a user gesture, which is
-  // exactly why the "Tap to begin our song" step exists.
-  const start = useCallback(async () => {
+  // Browsers refuse audible autoplay until the visitor has interacted with the
+  // page, so a true "plays on load" is impossible. This starts playback on the
+  // FIRST interaction of any kind (tap, click, key, scroll) so it feels
+  // automatic, without forcing her to find a button first.
+  const startPlayback = useCallback(async () => {
     const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio) return false;
     try {
       await audio.play();
       setStarted(true);
       setPlaying(true);
-      setExpanded(true);
+      return true;
     } catch {
-      setStarted(false);
+      return false;
     }
-  }, [setStarted, setPlaying, setExpanded]);
+  }, [setStarted, setPlaying]);
+
+  // Explicit "tap to begin our song" step: starts playback and opens the card.
+  const start = useCallback(async () => {
+    if (await startPlayback()) {
+      setExpanded(true);
+    }
+  }, [startPlayback, setExpanded]);
+
+  useEffect(() => {
+    if (started) return;
+    const begin = () => {
+      void startPlayback();
+    };
+    const opts = { once: true, passive: true } as const;
+    const events = [
+      "pointerdown",
+      "touchstart",
+      "keydown",
+      "scroll",
+    ] as const;
+    for (const event of events) {
+      window.addEventListener(event, begin, opts);
+    }
+    return () => {
+      for (const event of events) {
+        window.removeEventListener(event, begin);
+      }
+    };
+  }, [started, startPlayback]);
 
   const handlePillClick = useCallback(() => {
     if (started) {
@@ -77,7 +108,7 @@ export default function MusicPlayer() {
 
   return (
     <>
-      <audio ref={audioRef} src={music.src} loop preload="none" />
+      <audio ref={audioRef} src={music.src} loop preload="auto" />
 
       <div
         className="fixed bottom-5 right-4 z-50 sm:bottom-6 sm:right-6"
