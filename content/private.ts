@@ -1,6 +1,6 @@
 import type { MediaAsset, PrivateConfig } from "./types";
 
-const CLOUD = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ?? "";
+const CLOUD = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || "szlkemsa";
 
 /**
  * Crop to an exact box. Used where a container fixes the aspect ratio.

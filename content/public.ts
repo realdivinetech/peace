@@ -1,6 +1,6 @@
 import type { MediaAsset, PublicConfig } from "./types";
 
-const CLOUD = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ?? "";
+const CLOUD = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || "szlkemsa";
 
 /**
  * Builds a Cloudinary delivery URL cropped to an exact box, plus the intrinsic

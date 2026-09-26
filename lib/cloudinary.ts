@@ -19,7 +19,7 @@ export interface CloudinaryVideoOptions {
 const DEFAULT_CLOUD_NAME =
   process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ||
   process.env.CLOUDINARY_CLOUD_NAME ||
-  "your-cloud-name";
+  "szlkemsa";
 
 const ASSET_BASE = `https://res.cloudinary.com/${DEFAULT_CLOUD_NAME}`;
 
