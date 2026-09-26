@@ -1,0 +1,1615 @@
+This can become a **beautiful private digital love letter**, not just a birthday website.
+
+The concept I would use is:
+
+> **Public layer:** “Happy Birthday, My Woman ❤️” — beautiful, shareable, emotional, with her pictures, funny moments, birthday message and subtle hints that there is something more inside.
+>
+> **Private layer:** “Our Story” — password-protected memories, how you met, your journey, personal messages, videos, photos from last birthday, Bible verses, prayers, music, and everything you don't want other people seeing.
+
+For a one-day build, I would **not** make this a traditional backend-heavy application.
+
+## 1. The stack I recommend
+
+I would use:
+
+**Next.js 16.3.6 + TypeScript + Tailwind CSS + Motion + Swiper + Lucide React**
+
+Next.js 16.3.6 is currently the active LTS release, according to the Next.js project, and the project has specifically issued security updates around this version. ([Next.js][1])
+
+Motion is now the successor to Framer Motion and works with both Next.js and Vite. Its React package is `motion`, imported from `motion/react`. ([Motion][2])
+
+Swiper is a good fit for her photo memories because it already provides React components for slideshows, navigation, pagination, touch gestures, etc. ([Swiper][3])
+
+### Why Next.js instead of just Vite?
+
+Normally I'd say Vite for a project like this.
+
+But **your password requirement changes things**.
+
+A completely frontend-only password page is not real protection. Somebody can inspect the JavaScript bundle and potentially discover the supposedly private content.
+
+With Next.js, we can keep the site almost entirely frontend while having **one tiny server-side authentication layer**:
+
+```text
+/public birthday page
+        ↓
+     /unlock
+        ↓
+ password verification
+        ↓
+ secure cookie
+        ↓
+ /our-story
+        ↓
+ private media + private messages
+```
+
+So we're still building a very lightweight site, not a full web application.
+
+---
+
+# 2. The experience I would design
+
+I wouldn't make it feel like a normal website.
+
+Make it feel like **she is opening a digital gift**.
+
+### Landing page
+
+Something like:
+
+> **Happy Birthday, My Woman 🤍**
+>
+> To the woman who has become one of the most beautiful parts of my story...
+
+Then her picture appears.
+
+Below that:
+
+**“Before anything else, I just want you to know…”**
+
+A short heartfelt birthday message.
+
+Then perhaps a beautiful button:
+
+**💜 Enter My Heart**
+
+or
+
+**🔐 There's More To This Story**
+
+That leads to the password page.
+
+---
+
+# 3. Public page — what everyone sees
+
+This page needs to be safe even if she sends the URL to everybody.
+
+I'd have:
+
+### Hero
+
+Large beautiful photograph of her.
+
+Floating hearts / subtle particles.
+
+Purple gradient background.
+
+Small animated text:
+
+> “Today isn't just another day...
+> today, the world gets to celebrate you.”
+
+Then:
+
+**Happy Birthday, [her name]**
+
+---
+
+### Her photo slideshow
+
+This should be one of the main visual elements.
+
+Maybe:
+
+```text
+      ┌─────────────────────────┐
+      │                         │
+      │       HER PHOTO         │
+      │                         │
+      │                         │
+      └─────────────────────────┘
+
+           "Look at this face 😍"
+
+      ● ○ ○ ○ ○ ○ ○
+```
+
+Use Swiper with autoplay, pagination and touch gestures. ([Swiper][3])
+
+Have captions on some photos:
+
+> “The smile that always gets me.”
+
+> “You really thought I wouldn't save this 😂”
+
+> “One of my favourite versions of you.”
+
+---
+
+# 4. Funny moments section
+
+This could be really nice.
+
+Instead of just pictures, create little cards:
+
+**Things you do that make me laugh**
+
+😂 “That one time you…”
+
+🤣 “Your reaction when…”
+
+😭 “You said you weren't hungry…”
+
+Each one can have an image/video.
+
+This makes the public page feel personal without exposing the deep/private story.
+
+---
+
+# 5. Make her favourite things part of the design
+
+This is a really nice detail.
+
+Since purple is her favourite colour, make purple the primary visual identity.
+
+But don't make everything purple.
+
+I'd use:
+
+```text
+Deep purple
+Lavender
+Soft lilac
+Cream/white
+Very subtle gold accents
+```
+
+Then sneak in **yam + egg** as an Easter egg.
+
+For example, near the bottom:
+
+> “And yes...
+> I know exactly what should be on the birthday menu.”
+
+Then a cute illustration/card:
+
+🍳 **Yam + Egg supremacy.**
+
+That would make it feel like **you know her**, rather than just having a generic romantic template.
+
+---
+
+# 6. The password page
+
+This should be very simple and beautiful.
+
+Don't say:
+
+> Enter Password
+
+like a normal login page.
+
+Instead:
+
+> **This part is just for you. 💜**
+>
+> There are memories here that belong to us.
+>
+> Some things aren't meant for everyone...
+> they're meant for the two of us.
+
+Then:
+
+```text
+        🔒
+
+     Our Story
+
+   • • • • • • • •
+
+       [ Unlock ]
+
+   "Hint: something only
+    the two of us know."
+```
+
+Don't put the actual password hint too obviously.
+
+---
+
+# 7. The private section
+
+This is where the website becomes **your love story**.
+
+I would make this feel like a journey.
+
+## Chapter 1 — How I Met You
+
+Large image/video.
+
+Then:
+
+> **Chapter One**
+>
+> The day I met you...
+
+Tell the story.
+
+Add a timeline:
+
+```text
+First time I noticed you
+        ↓
+The first conversation
+        ↓
+When I started getting attached
+        ↓
+When I realized you mattered
+        ↓
+Us ❤️
+```
+
+---
+
+# 8. Chapter 2 — Our Beginning
+
+Talk about how the relationship started.
+
+Photos around the text.
+
+Little handwritten-style quotes.
+
+For example:
+
+> “Some stories begin loudly.
+> Ours became beautiful quietly.”
+
+---
+
+# 9. Chapter 3 — The memories
+
+This can be a beautiful masonry gallery.
+
+Sections:
+
+**Our random pictures**
+
+**Your funny pictures**
+
+**Us**
+
+**Last birthday**
+
+**Moments I wish I could relive**
+
+Clicking a picture opens a cinematic fullscreen viewer.
+
+---
+
+# 10. Last birthday section
+
+This deserves its own section.
+
+Title:
+
+> **One Birthday Ago...**
+
+Then show pictures from her last birthday.
+
+Maybe:
+
+```text
+LAST YEAR
+      ↓
+
+[photo]
+
+I didn't know then
+that I'd be here again,
+celebrating you with
+even more reasons
+to love you.
+```
+
+That would be very emotional.
+
+---
+
+# 11. Videos
+
+Do not dump all the videos onto the page.
+
+Have sections such as:
+
+### “Moments I replay in my head”
+
+A video card:
+
+```text
+┌─────────────────────────────┐
+│                             │
+│         ▶ VIDEO             │
+│                             │
+└─────────────────────────────┘
+
+"That moment 😂"
+```
+
+When clicked, play the video.
+
+This is much better for performance.
+
+---
+
+# 12. Bible / Godly relationship section
+
+This could become one of the strongest parts.
+
+Don't just randomly paste Bible verses everywhere.
+
+Make a dedicated:
+
+## **God at the centre**
+
+Then something like:
+
+> **“I don't just want to love you.
+> I want us to grow together in God.”**
+
+Then beautiful scripture cards.
+
+For example:
+
+**Ecclesiastes 4:9**
+
+> “Two are better than one…”
+
+**1 Corinthians 13:4–7**
+
+Use selected verses around love, patience, kindness and endurance.
+
+**Proverbs 3:5–6**
+
+For trusting God with the relationship.
+
+Then perhaps:
+
+### My Prayer For Us
+
+And you write your personal prayer for her.
+
+That will probably be one of the most meaningful parts of the entire site.
+
+---
+
+# 13. “Why You Matter To Me”
+
+This should be a major section.
+
+Instead of one giant paragraph, make animated cards.
+
+```text
+You matter to me because...
+
+01
+You make ordinary days feel different.
+
+02
+You challenge me to become better.
+
+03
+You have a place in my prayers.
+
+04
+I can laugh with you.
+
+05
+I can be myself around you.
+
+06
+You are part of the story
+I am grateful God allowed me to experience.
+```
+
+Motion can handle the entrance/scroll animations nicely. ([Motion][2])
+
+---
+
+# 14. A letter from you
+
+Near the end:
+
+## **A letter from me to you**
+
+This should be the biggest emotional section.
+
+Dark purple background.
+
+Large typography.
+
+Maybe a typewriter-style opening:
+
+> “My woman...”
+
+Then your actual letter.
+
+No excessive animation here.
+
+Let the words breathe.
+
+---
+
+# 15. The final section
+
+Don't simply end with a footer.
+
+Make the ending feel like the conclusion of a story.
+
+Something like:
+
+> **And this isn't the end of our story.**
+>
+> This is just another chapter.
+>
+> Happy Birthday, My Woman. 💜
+
+Then:
+
+**“I love you.”**
+
+And perhaps a final photo/video.
+
+---
+
+# 16. Music
+
+This needs to be handled carefully.
+
+Don't make music autoplay immediately because modern browsers often restrict audible autoplay.
+
+Instead, have something like:
+
+```text
+🎵 Our Song
+
+Tap to begin
+```
+
+Once she taps, start the music and keep a little player in the corner:
+
+```text
+       ┌─────────────────┐
+       │ 🎵 Our Song     │
+       │ ❤️ Playing...   │
+       │     ⏸          │
+       └─────────────────┘
+```
+
+This also makes it intentional rather than having music suddenly blast from her phone.
+
+---
+
+# 17. Where should the pictures and videos be stored?
+
+This is very important.
+
+I **wouldn't put a lot of large videos directly inside the GitHub repository**.
+
+Instead:
+
+### Cloudinary
+
+I'd use **Cloudinary for the media**.
+
+Cloudinary supports images, videos and audio, delivers through its CDN, and can dynamically transform media for size/format optimization. ([Cloudinary][4])
+
+So the architecture becomes:
+
+```text
+GitHub
+│
+├── Next.js application
+├── text/content
+├── styles
+└── configuration
+     
+Cloudinary
+│
+├── public birthday photos
+├── private relationship photos
+├── private videos
+├── birthday videos
+└── music
+```
+
+The browser loads the media **from Cloudinary**, not from your server.
+
+That means your Vercel deployment isn't carrying all those huge videos.
+
+---
+
+# 18. Even better: separate public and private media
+
+I'd create Cloudinary folders like:
+
+```text
+birthday-site/
+│
+├── public/
+│   ├── photos/
+│   └── funny-moments/
+│
+└── private/
+    ├── our-story/
+    ├── last-birthday/
+    ├── videos/
+    └── music/
+```
+
+Public assets can be normal delivery URLs.
+
+Private assets should use Cloudinary's private/authenticated delivery mechanisms and signed URLs. Cloudinary specifically supports private/authenticated media and signed delivery URLs for restricting access. ([Cloudinary][5])
+
+That is much better than:
+
+```javascript
+if (passwordCorrect) {
+   showPrivatePhotos();
+}
+```
+
+because those photos could still be shipped inside the JavaScript bundle.
+
+---
+
+# 19. How the actual private protection should work
+
+I'd do this:
+
+```text
+                     VISITOR
+                        │
+                        ▼
+                 PUBLIC BIRTHDAY
+                        │
+                        ▼
+                 "ENTER MY HEART"
+                        │
+                        ▼
+                  PASSWORD PAGE
+                        │
+                  POST /api/unlock
+                        │
+                ┌───────┴───────┐
+                │               │
+             wrong           correct
+                │               │
+                ▼               ▼
+          try again       secure HTTP-only
+                              cookie
+                                │
+                                ▼
+                         PRIVATE PAGE
+                                │
+                                ▼
+                       signed media URLs
+```
+
+The password itself is stored in a server environment variable, not in the frontend.
+
+For a personal birthday site, that gives you a much better privacy boundary without building a full database/auth system.
+
+One important caveat: **no website can prevent someone who is already authorized from taking screenshots or screen-recording the content.** The goal is to prevent casual access from anyone who only has the public link.
+
+---
+
+# 20. Performance is going to matter
+
+Because you're going to have:
+
+* pictures
+* videos
+* animations
+* music
+* galleries
+
+we should **not load everything immediately**.
+
+Use:
+
+```text
+lazy-loaded images
+lazy-loaded videos
+compressed media
+responsive image sizes
+poster thumbnails for videos
+preload="metadata" for videos
+```
+
+For example:
+
+```text
+Opening page
+    ↓
+only load hero + first few public images
+    ↓
+user scrolls
+    ↓
+load next gallery
+    ↓
+user opens private area
+    ↓
+load private media
+```
+
+Cloudinary is particularly useful here because its transformations can resize and optimize media on delivery. ([Cloudinary][4])
+
+---
+
+# 21. Don't use too many libraries
+
+For a one-day project, I'd keep the dependency list intentionally small.
+
+### Core
+
+```text
+Next.js
+TypeScript
+Tailwind CSS
+```
+
+### UI/animation
+
+```text
+motion
+swiper
+lucide-react
+```
+
+### Optional
+
+```text
+clsx
+tailwind-merge
+```
+
+That's enough.
+
+I wouldn't introduce:
+
+```text
+Three.js
+GSAP
+Framer Motion + another animation library
+Redux
+Firebase
+MongoDB
+Prisma
+Supabase database
+```
+
+You don't need them.
+
+The site should be **romantic, not technically overengineered**.
+
+---
+
+# 22. Suggested project structure
+
+I'd have OpenCode build roughly this:
+
+```text
+her-birthday/
+│
+├── app/
+│   ├── page.tsx
+│   ├── unlock/
+│   │   └── page.tsx
+│   │
+│   ├── our-story/
+│   │   └── page.tsx
+│   │
+│   ├── api/
+│   │   └── unlock/
+│   │       └── route.ts
+│   │
+│   ├── layout.tsx
+│   └── globals.css
+│
+├── components/
+│   ├── Hero.tsx
+│   ├── PhotoSlideshow.tsx
+│   ├── FunnyMoments.tsx
+│   ├── PasswordGate.tsx
+│   ├── MusicPlayer.tsx
+│   ├── MemoryGallery.tsx
+│   ├── StoryChapter.tsx
+│   ├── ScriptureCard.tsx
+│   ├── LoveLetter.tsx
+│   ├── VideoMemory.tsx
+│   └── FinalMessage.tsx
+│
+├── content/
+│   ├── public.ts
+│   └── private.ts
+│
+├── lib/
+│   ├── auth.ts
+│   └── cloudinary.ts
+│
+├── public/
+│   └── fonts/
+│
+├── .env.local
+├── package.json
+└── README.md
+```
+
+---
+
+# 23. Make the content easy for you to edit
+
+This is another thing I'd specifically tell OpenCode.
+
+Don't hard-code every sentence inside components.
+
+Have something like:
+
+```typescript
+export const memories = [
+  {
+    title: "The day I met you",
+    text: "...",
+    image: "...",
+    verse: "..."
+  },
+  {
+    title: "Our beginning",
+    text: "...",
+    image: "...",
+    verse: "..."
+  }
+]
+```
+
+Then you can easily replace the placeholder text with your actual story.
+
+Same for photos:
+
+```typescript
+export const publicPhotos = [
+  {
+    src: "...",
+    caption: "That smile ❤️"
+  },
+  ...
+]
+```
+
+This will save us a lot of time.
+
+---
+
+# 24. The design style I'd give OpenCode
+
+Don't let it generate one of those generic AI-looking websites.
+
+Tell it:
+
+**No generic SaaS dashboard.**
+
+**No excessive glassmorphism.**
+
+**No neon cyberpunk purple.**
+
+**No giant meaningless gradients everywhere.**
+
+Instead:
+
+> elegant romantic editorial design + modern luxury + soft purple + cinematic transitions + intimate photography + handwritten accents + subtle gold details.
+
+Think:
+
+**love letter + photo album + cinematic storybook.**
+
+---
+
+# 25. The one-day development strategy
+
+I'd break the day into these stages:
+
+### Stage 1 — Foundation
+
+OpenCode creates:
+
+```text
+Next.js
+Tailwind
+Motion
+Swiper
+routing
+responsive layout
+```
+
+### Stage 2 — Public page
+
+Build:
+
+```text
+Hero
+Birthday message
+Slideshow
+Funny moments
+Favourite things
+Private-content teaser
+```
+
+### Stage 3 — Private experience
+
+Build:
+
+```text
+Password
+Authentication
+Our Story
+Timeline
+Photos
+Videos
+Bible verses
+Prayer
+Love letter
+```
+
+### Stage 4 — Media
+
+Upload:
+
+```text
+photos
+videos
+music
+```
+
+to Cloudinary.
+
+### Stage 5 — Polish
+
+Add:
+
+```text
+animations
+transitions
+mobile responsiveness
+loading states
+music control
+image lightbox
+```
+
+### Stage 6 — Deploy
+
+Deploy to:
+
+**Vercel**
+
+Then connect your domain if you're using one.
+
+---
+
+# 26. One feature I think would make it really special
+
+At the very beginning of the private section, make the screen completely dark.
+
+Then:
+
+```text
+           ✨
+
+       Welcome...
+
+          to
+
+     OUR STORY
+
+           ❤️
+
+   [ Begin the journey ]
+```
+
+When she presses the button, the first photo slowly appears.
+
+Then:
+
+> **“Let's go back to where it all started…”**
+
+And the story begins.
+
+That transition will make the private section feel like **an experience**, not another webpage.
+
+---
+
+# 27. The OpenCode prompt
+
+Here is the prompt I'd give OpenCode. I'd actually make OpenCode build the **foundation and the whole experience**, while leaving clearly marked places for you to put your real story/media.
+
+Build a complete production-quality romantic birthday website for my woman.
+
+The website is a private digital birthday/love-story experience. It should feel like a beautiful cinematic love letter and interactive memory album, NOT like a generic AI-generated website or SaaS landing page.
+
+PROJECT GOAL
+
+Create a beautiful website with two experiences:
+
+1. PUBLIC BIRTHDAY EXPERIENCE
+   Anyone who receives the link can view this page. It should contain a beautiful birthday message, selected photos, funny moments and a tasteful introduction to the private part.
+
+2. PRIVATE LOVE STORY EXPERIENCE
+   A separate password-protected area containing our personal relationship story, private messages, intimate memories, photos, videos, photos from her previous birthday, how I met her, why she matters to me, prayers, Bible verses and other personal content.
+
+The public page is allowed to be shared. The private page must not simply be hidden with CSS or client-side state. Implement a proper lightweight server-side password gate using a Next.js route handler and secure HTTP-only cookie.
+
+TECH STACK
+
+Use:
+
+* Next.js 16.3.6
+* App Router
+* TypeScript
+* Tailwind CSS
+* Motion for React (`motion`)
+* Swiper
+* Lucide React
+* No unnecessary libraries
+
+Use Next.js server components where possible and client components only where interactivity is needed.
+
+Do not introduce a database unless absolutely necessary.
+
+Do not build a complicated authentication system.
+
+Use environment variables for the private password.
+
+ENVIRONMENT VARIABLES
+
+Create a clear `.env.example` containing placeholders such as:
+
+PRIVATE_SITE_PASSWORD=
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+
+Never expose private secrets to the browser.
+
+PRIVACY ARCHITECTURE
+
+The private area must NOT work like:
+
+if(password === "xxx") show private content
+
+Do not place the private password in client-side JavaScript.
+
+Implement:
+
+POST /api/unlock
+
+The route should:
+
+* receive the submitted password
+* compare it server-side against an environment variable
+* if correct, set a secure HTTP-only cookie
+* redirect or return success
+* if incorrect, return a useful error without revealing sensitive information
+
+The `/our-story` page must verify the cookie server-side before rendering private content.
+
+Private media must not be shipped as part of the public JavaScript bundle.
+
+Create a clean abstraction so private Cloudinary media can later be served using signed URLs.
+
+IMPORTANT PRIVACY NOTE
+
+This is a personal website and not a high-security application. The password gate should prevent casual access to the private experience. Do not claim that it prevents screenshots, screen recording or a determined authorized user from saving media.
+
+DESIGN DIRECTION
+
+The woman's favourite colour is purple.
+
+Use a sophisticated romantic palette:
+
+* deep purple
+* soft lavender
+* lilac
+* warm white / cream
+* subtle gold accents
+
+Avoid:
+
+* neon cyberpunk purple
+* excessive gradients
+* generic glassmorphism
+* dashboard UI
+* corporate SaaS appearance
+* excessive glowing effects
+* random 3D elements
+* unnecessary animations everywhere
+
+The design should feel like:
+
+* luxury romantic editorial
+* cinematic photo album
+* handwritten love letter
+* elegant digital scrapbook
+* intimate relationship story
+
+The site should feel custom-made specifically for one person.
+
+Make mobile the primary design target because she may open it on her phone.
+
+PUBLIC PAGE
+
+Create a beautiful landing page at `/`.
+
+Hero section:
+
+* full-screen or near full-screen
+* beautiful background/portrait photo
+* elegant purple atmosphere
+* subtle floating hearts/particles
+* animated heading
+* birthday message
+* CTA
+
+Possible hero copy:
+
+"Happy Birthday, My Woman ❤️"
+
+Then provide an editable heartfelt introductory message.
+
+Add a button such as:
+
+"Enter My Heart"
+
+or
+
+"There's More To Our Story"
+
+Do not make it obvious that the private area contains highly personal content to casual visitors.
+
+PUBLIC PHOTO SLIDESHOW
+
+Create a polished Swiper slideshow.
+
+Requirements:
+
+* touch/swipe support
+* autoplay
+* pagination
+* optional navigation
+* responsive
+* elegant captions
+* lazy loading
+* smooth transitions
+
+The slideshow should support configuration from a content file rather than hard-coding every slide.
+
+Example content structure:
+
+{
+src: "...",
+caption: "That smile ❤️"
+}
+
+PUBLIC FUNNY MOMENTS SECTION
+
+Create a section showing funny memories and pictures.
+
+Use cards such as:
+
+* funny photos
+* funny captions
+* short moments
+* optional short videos
+
+Possible heading:
+
+"Some of the Things That Make Me Smile"
+
+Make it playful and warm.
+
+FAVOURITE THINGS
+
+Her favourite colour is purple.
+
+Her favourite food is yam and egg.
+
+Create a cute small section that references these naturally.
+
+Do not make it childish.
+
+Example idea:
+
+"Things I Know About You"
+
+Purple 💜
+
+Yam + Egg 🍳
+
+Then leave an editable area for more favourite things.
+
+PRIVATE PASSWORD PAGE
+
+Create `/unlock`.
+
+Design this as part of the romantic experience, not as a standard login page.
+
+Example:
+
+"This part is just for you. 💜
+
+There are memories here that belong to us.
+Some things aren't meant for everyone...
+they're meant for the two of us."
+
+Then provide:
+
+* password input
+* show/hide password
+* unlock button
+* loading state
+* error state
+* elegant animation
+* mobile-friendly keyboard behavior
+
+Do not reveal whether the entered password is close to the correct password.
+
+PRIVATE EXPERIENCE
+
+Create `/our-story`.
+
+When authorized, the user enters a cinematic storybook-style experience.
+
+At the beginning show:
+
+"Welcome to Our Story"
+
+Then:
+
+"Let's go back to where it all started..."
+
+Use a transition into the first chapter.
+
+PRIVATE CHAPTERS
+
+Build reusable story chapter components.
+
+Chapter 1:
+
+"How I Met You"
+
+Include:
+
+* title
+* story text
+* image/video
+* optional date
+* optional Bible verse
+
+Chapter 2:
+
+"Our Beginning"
+
+Tell the relationship story.
+
+Chapter 3:
+
+"The Little Things"
+
+Small memories, habits and things I love about her.
+
+Chapter 4:
+
+"One Birthday Ago"
+
+Dedicated section showing memories from her previous birthday.
+
+Chapter 5:
+
+"Moments I Wish I Could Relive"
+
+Photo and video memories.
+
+Chapter 6:
+
+"Why You Matter To Me"
+
+Create beautiful animated cards containing personal reasons.
+
+Make the number of reasons configurable.
+
+Chapter 7:
+
+"God At The Centre"
+
+Create a dedicated Christian/Godly relationship section.
+
+Include editable Bible verse cards.
+
+Examples that may be used as placeholders:
+
+Ecclesiastes 4:9
+1 Corinthians 13:4-7
+Proverbs 3:5-6
+
+Do not overquote scripture. Keep verse references configurable so I can replace/add verses.
+
+Create a section:
+
+"My Prayer For Us"
+
+with editable personal prayer text.
+
+Chapter 8:
+
+"A Letter From Me To You"
+
+This should be the emotional centerpiece.
+
+Create a beautiful reading experience for a long personal letter.
+
+Use large readable typography and plenty of whitespace.
+
+Do not put the whole letter in a tiny card.
+
+MUSIC
+
+Add a persistent music player.
+
+Do not force autoplay with sound on page load because mobile browsers may block it.
+
+Instead:
+
+* show a "Tap to start our song" interaction
+* begin music after user interaction
+* keep a small floating music control
+* allow play/pause
+* show track title
+* remember playback state during navigation if practical
+
+Use a configurable media URL.
+
+Support MP3.
+
+MEDIA ARCHITECTURE
+
+Do NOT put large videos inside the Git repository.
+
+Create a media configuration layer that allows:
+
+* public images
+* private images
+* public videos
+* private videos
+* audio/music
+
+Cloudinary should be the preferred media storage/CDN.
+
+Create helper utilities for building Cloudinary URLs and prepare the project so private assets can use signed/authenticated delivery URLs.
+
+Use responsive transformations and optimized delivery.
+
+For images:
+
+* don't load original huge files when a smaller version is enough
+* use responsive dimensions
+* lazy load below-the-fold images
+
+For videos:
+
+* do not preload every video
+* use poster images
+* use preload="metadata" or equivalent
+* load/play when needed
+* provide controls
+* make mobile playback reliable
+
+PRIVATE MEDIA
+
+Make private media configuration separate from public media.
+
+Example:
+
+content/public.ts
+content/private.ts
+
+The public configuration may contain ordinary public Cloudinary delivery URLs.
+
+The private configuration should be consumed only by the server/private route architecture and should be prepared for signed URLs.
+
+Do not expose CLOUDINARY_API_SECRET to the browser.
+
+CONTENT MANAGEMENT
+
+Do not hard-code all personal text inside JSX.
+
+Create content/config files for:
+
+* birthday intro
+* photos
+* captions
+* funny moments
+* chapters
+* memories
+* Bible verses
+* reasons
+* prayer
+* love letter
+* music
+
+This allows me to replace placeholder content quickly.
+
+Example structure:
+
+content/
+public.ts
+private.ts
+
+Create TypeScript types for the content.
+
+COMPONENTS
+
+Create reusable components such as:
+
+* Hero
+* PhotoSlideshow
+* FunnyMoments
+* FavoriteThings
+* PasswordGate
+* MusicPlayer
+* StoryChapter
+* MemoryTimeline
+* MemoryGallery
+* VideoMemory
+* ScriptureCard
+* ReasonsGrid
+* LoveLetter
+* FinalMessage
+
+ANIMATION
+
+Use Motion for:
+
+* page entrance
+* text reveal
+* image reveal
+* staggered cards
+* scroll-triggered sections
+* subtle floating hearts
+* modal/gallery transitions
+* chapter transitions
+
+Animations should be elegant and restrained.
+
+Respect `prefers-reduced-motion`.
+
+Avoid animation overload.
+
+PHOTO GALLERY
+
+Create a polished fullscreen/lightbox experience.
+
+Requirements:
+
+* click photo
+* fullscreen viewer
+* next/previous
+* close
+* swipe on mobile
+* caption
+* keyboard accessibility on desktop
+
+FINAL SECTION
+
+End the private experience like the conclusion of a love letter.
+
+Possible structure:
+
+"And this isn't the end of our story.
+
+This is just another chapter.
+
+Happy Birthday, My Woman. 💜"
+
+Then show a final image/video and:
+
+"I love you."
+
+Make this emotionally beautiful without becoming cheesy.
+
+ACCESSIBILITY
+
+Implement:
+
+* semantic HTML
+* accessible buttons
+* keyboard navigation
+* visible focus states
+* alt text for images
+* sensible contrast
+* reduced motion support
+
+PERFORMANCE
+
+This site will contain many pictures and videos.
+
+Optimize for mobile.
+
+Requirements:
+
+* lazy loading
+* responsive images
+* video posters
+* avoid loading private media before authentication
+* don't load every video on the initial page
+* avoid enormous client-side JavaScript bundles
+* use server components where appropriate
+* avoid unnecessary dependencies
+
+SEO / SHARING
+
+The public page should have proper:
+
+* title
+* description
+* Open Graph metadata
+* social preview image
+
+The public page should look beautiful when the link is shared.
+
+Do NOT expose private story information in metadata.
+
+The Open Graph description should describe the birthday page only.
+
+FAVOURITE COLOUR / FOOD
+
+Purple is her favourite colour.
+
+Her favourite food is yam and egg.
+
+Use these details naturally in the design and copy.
+
+CODE QUALITY
+
+Use clean, maintainable TypeScript.
+
+Avoid massive components.
+
+Split components by responsibility.
+
+Add comments only where they explain non-obvious behavior.
+
+Use clear names.
+
+Do not leave fake production logic hidden behind TODOs.
+
+When something cannot be fully implemented without credentials, create a clean placeholder/configuration and explain exactly what needs to be replaced.
+
+DEVELOPMENT WORKFLOW
+
+Start by:
+
+1. Creating the Next.js project structure.
+2. Installing the required packages.
+3. Creating the design system.
+4. Building the public page.
+5. Building the password page.
+6. Building the protected private route.
+7. Building reusable memory/story components.
+8. Creating the Cloudinary media abstraction.
+9. Adding placeholder content.
+10. Testing on mobile dimensions.
+11. Testing the password flow.
+12. Testing direct access to `/our-story`.
+13. Testing the public page when the link is shared.
+14. Running lint/type checks/build.
+15. Fixing all errors.
+
+IMPORTANT
+
+Do not stop at a basic scaffold.
+
+Build a polished, functional first version with realistic placeholder text and placeholder media blocks so I can replace them with our actual story, pictures, videos and messages.
+
+Prioritize getting the complete experience functional first, then polish the visual details.
+
+The final result should feel like a custom birthday gift made by a boyfriend for his woman, not a template.
+
+---
+
+## 28. One change I'd make to the prompt while you build
+
+Don't immediately start uploading all your pictures.
+
+Let OpenCode first get the **entire website experience working with placeholders**.
+
+Then you'll have:
+
+```text
+website structure ✅
+password ✅
+animations ✅
+gallery ✅
+music ✅
+private route ✅
+mobile layout ✅
+```
+
+After that, replacing:
+
+```text
+IMAGE_01
+IMAGE_02
+IMAGE_03
+VIDEO_01
+OUR_STORY
+MY_LETTER
+```
+
+with the actual material becomes much easier.
+
+And because the content lives in configuration files, you'll be able to keep editing the story without fighting the UI code.
+
+### The architecture I'd settle on
+
+```text
+                 ┌──────────────────────┐
+                 │       VERCEL         │
+                 │                      │
+                 │   Next.js 16.3.6     │
+                 │                      │
+                 │ Public Birthday      │
+                 │      │               │
+                 │      ▼               │
+                 │ Password Gate        │
+                 │      │               │
+                 │      ▼               │
+                 │ Private Story         │
+                 │      │               │
+                 │      ▼               │
+                 │ Signed Media URLs     │
+                 └─────────┬────────────┘
+                           │
+                           ▼
+                 ┌──────────────────────┐
+                 │      CLOUDINARY      │
+                 │                      │
+                 │ Public Photos        │
+                 │ Private Photos       │
+                 │ Videos               │
+                 │ Music                │
+                 └──────────────────────┘
+```
+
+That gives you the **speed of a frontend project** while avoiding the biggest mistake: pretending a client-side password is actual privacy.
+
+Cloudinary is particularly suited to this media-heavy approach because its CDN delivery and transformations can reduce what has to be downloaded by the browser, while private/authenticated assets can be restricted using signed delivery URLs. ([Cloudinary][5])
+
+And Motion gives you the cinematic transitions without having to bring a much larger animation system into the project. ([Motion][2])
+
+The end result I'd aim for is basically **“an interactive love letter that happens to be a website.”** 💜
+
+[1]: https://nextjs.org/blog?utm_source=chatgpt.com "Next.js by Vercel - The React Framework | Next.js by Vercel - The React Framework"
+[2]: https://motion.dev/docs/react-installation?utm_source=chatgpt.com "How to install Motion for React | Motion for React"
+[3]: https://swiperjs.com/react?utm_source=chatgpt.com "Swiper React Components"
+[4]: https://cloudinary.com/documentation/image_transformations?utm_source=chatgpt.com "Image Transformations for Developers | Documentation"
+[5]: https://cloudinary.com/documentation/control_access_to_media?utm_source=chatgpt.com "Media Access Control and Authentication | Documentation"
