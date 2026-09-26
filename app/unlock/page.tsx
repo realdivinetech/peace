@@ -5,7 +5,7 @@ import PasswordGate from "@/components/PasswordGate";
 import FloatingHearts from "@/components/FloatingHearts";
 
 export const metadata: Metadata = {
-  title: "Unlock Our Story",
+  title: "Enter My Heart",
   robots: {
     index: false,
     follow: false,

@@ -6,30 +6,48 @@ import "swiper/css/navigation";
 import "swiper/css/effect-fade";
 
 import Image from "next/image";
+import { motion, useReducedMotion } from "motion/react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, Navigation, EffectFade } from "swiper/modules";
 import { publicContent } from "@/content/public";
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 export default function PhotoSlideshow() {
   const { publicPhotos, slideshow } = publicContent;
+  const reduce = useReducedMotion();
+
+  const reveal = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 30 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true, amount: 0.4 },
+          transition: { duration: 0.85, delay, ease: EASE },
+        };
 
   return (
     <section
+      id="photos"
       aria-labelledby="photos-heading"
-      className="relative py-20 sm:py-24 lg:py-28 bg-soft-gradient"
+      className="relative py-20 sm:py-24 lg:py-28 bg-soft-gradient scroll-mt-20"
     >
       <div className="container-romantic">
         <div className="text-center mb-12 lg:mb-16">
-          <span className="eyebrow mb-5">{slideshow.eyebrow}</span>
-          <h2
+          <motion.span {...reveal(0)} className="eyebrow inline-block">
+            {slideshow.eyebrow}
+          </motion.span>
+          <motion.h2
             id="photos-heading"
+            {...reveal(0.12)}
             className="section-title mt-5 text-center text-balance max-w-2xl mx-auto"
           >
             {slideshow.title}
-          </h2>
+          </motion.h2>
         </div>
 
-        <div className="relative max-w-3xl mx-auto">
+        <motion.div {...reveal(0.25)} className="relative max-w-3xl mx-auto">
           <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-purple-200/50 via-lavender-soft/30 to-gold-soft/30 blur-2xl opacity-60" />
           <div className="relative">
             <Swiper
@@ -76,7 +94,7 @@ export default function PhotoSlideshow() {
               ))}
             </Swiper>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

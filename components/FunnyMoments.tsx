@@ -1,8 +1,24 @@
+"use client";
+
 import Image from "next/image";
+import { motion, useReducedMotion } from "motion/react";
 import { publicContent } from "@/content/public";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function FunnyMoments() {
   const { funnyMoments, funnyMomentCards } = publicContent;
+  const reduce = useReducedMotion();
+
+  const reveal = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 30 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true, amount: 0.3 },
+          transition: { duration: 0.8, delay, ease: EASE },
+        };
 
   return (
     <section
@@ -11,22 +27,26 @@ export default function FunnyMoments() {
     >
       <div className="container-romantic">
         <div className="text-center mb-12 lg:mb-16">
-          <span className="eyebrow mb-5">{funnyMoments.eyebrow}</span>
-          <h2
+          <motion.span {...reveal(0)} className="eyebrow inline-block">
+            {funnyMoments.eyebrow}
+          </motion.span>
+          <motion.h2
             id="funny-heading"
+            {...reveal(0.1)}
             className="section-title mt-5 text-center text-balance max-w-2xl mx-auto"
           >
             {funnyMoments.title}
-          </h2>
-          <div className="divider-ornament mt-8">
+          </motion.h2>
+          <motion.div {...reveal(0.2)} className="divider-ornament mt-8">
             <span aria-hidden="true">✦</span>
-          </div>
+          </motion.div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {funnyMomentCards.map((moment) => (
-            <article
+          {funnyMomentCards.map((moment, idx) => (
+            <motion.article
               key={moment.id}
+              {...reveal(0.15 + (idx % 3) * 0.12)}
               className="card-soft p-6 lg:p-7 flex flex-col gap-5 hover:shadow-soft transition-shadow duration-300"
             >
               <div className="text-4xl" aria-hidden="true">
@@ -48,7 +68,7 @@ export default function FunnyMoments() {
                   className="w-full aspect-[4/3] object-cover rounded-xl shadow-card mt-auto"
                 />
               )}
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>
