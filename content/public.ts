@@ -26,14 +26,14 @@ export const publicContent: PublicConfig = {
     greeting: "Happy Birthday",
     name: "Peace Ayomide Oloyede",
     tagline:
-      "No long speech and no big gesture. Just a small corner of the internet that says you deserve a good day.",
+      "No grand gesture and no long speech — just a small corner of the internet that agrees with me: today is entirely yours.",
     message: [
-      "I wanted to do something a little different this year instead of the usual message dropped under a post.",
-      "You are one of those people who makes everything around you easier. The jokes land better, the day feels lighter, and nobody is ever really bored when you are in the room.",
-      "So I hope today is slow and good to you. Good food, good company, quiet corners when you want them, and a year ahead that is kinder than the last one.",
+      "I send the usual birthday post every year, and it never feels like enough room. So this time I built you a page instead, somewhere the message can take as long as it actually needs.",
+      "You are the sort of person who makes everything around you easier. The jokes land better, the day gets lighter, and nobody is ever really bored when you are in the room. None of that is an accident, and none of it has gone unnoticed.",
+      "So I hope today is slow and good to you: good food, good company, a quiet corner when you want one, and a year ahead that gives back a little of everything you keep handing out.",
     ],
     signOff: "From Love to You",
-    ctaPrimary: "Take A Look",
+    ctaPrimary: "See The Photos",
     ctaSecondary: "Keep Scrolling",
     portrait: {
       ...pub("birthday-card", 900, 1125, 85),
@@ -145,7 +145,7 @@ export const publicContent: PublicConfig = {
   wishes: {
     eyebrow: "From everyone who loves you",
     title: "Birthday Wishes",
-    lead: "Leave a note for her. Name and message — it stays here for the rest of the day, and for everyone who opens this page after you.",
+    lead: "Leave a note for her — your name and your message. It stays on this page for everyone who opens it after you.",
     nameLabel: "Your name",
     namePlaceholder: "e.g. Tolu",
     messageLabel: "Your wish",
