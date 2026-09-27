@@ -24,6 +24,7 @@ export const publicContent: PublicConfig = {
   hero: {
     eyebrow: "Today, the world celebrates you",
     greeting: "Happy Birthday",
+    name: "Peace Ayomide Oloyede",
     tagline:
       "No long speech and no big gesture. Just a small corner of the internet that says you deserve a good day.",
     message: [
@@ -120,6 +121,7 @@ export const publicContent: PublicConfig = {
   unlockGate: {
     badge: "Just for you 💜",
     title: "Open The Note",
+    name: "Peace Ayomide Oloyede",
     paragraphs: [
       "Some things are not meant for everyone.",
       "There is a little more here, and it was always going to be just for you.",

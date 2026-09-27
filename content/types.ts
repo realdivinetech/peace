@@ -18,6 +18,8 @@ export interface PublicPhoto extends MediaAsset {
 export interface HeroContent {
   eyebrow: string;
   greeting: string;
+  /** Full name, set apart from the greeting so it can be given its own line. */
+  name: string;
   tagline: string;
   message: string[];
   signOff?: string;
@@ -127,6 +129,7 @@ export interface SlideshowContent {
 export interface UnlockGateContent {
   badge: string;
   title: string;
+  name: string;
   paragraphs: string[];
   inputLabel: string;
   inputPlaceholder: string;

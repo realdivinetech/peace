@@ -63,6 +63,10 @@ export default function PasswordGate() {
             {copy.title}
           </h1>
 
+          <p className="font-serif italic text-xl sm:text-2xl text-purple-700 leading-tight mb-5">
+            {copy.name}
+          </p>
+
           <div className="space-y-3 text-purple-900/70 text-base leading-relaxed">
             {copy.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>

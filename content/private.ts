@@ -64,7 +64,7 @@ const videoPoster = (
 export const privateContent: PrivateConfig = {
   intro: {
     title: "Welcome...",
-    welcomeTop: "Welcome",
+    welcomeTop: "Welcome, Peace",
     welcomeBottom: "to OUR STORY",
     beginLabel: "Begin the journey",
     transitionLine: "Let's go back to where it all started.",

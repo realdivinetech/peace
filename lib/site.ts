@@ -5,10 +5,14 @@
  * Open Graph image can import them without pulling in any content config.
  */
 
-export const SITE_NAME = "Happy Birthday";
+export const SITE_NAME = "Happy Birthday, Peace Ayomide Oloyede";
+
+/** Short display forms, for places with a tight line to fit (e.g. the OG card). */
+export const SITE_TITLE = "Happy Birthday";
+export const SITE_NAME_FULL = "Peace Ayomide Oloyede";
 
 export const SITE_DESCRIPTION =
-  "A little birthday surprise. Made with care, just for today.";
+  "A little birthday surprise for Peace Ayomide Oloyede. Made with care, just for today.";
 
 /**
  * Absolute base URL used for metadata / OG tags.

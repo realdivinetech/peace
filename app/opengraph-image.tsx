@@ -1,5 +1,10 @@
 import { ImageResponse } from "next/og";
-import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_NAME_FULL,
+  SITE_TITLE,
+} from "@/lib/site";
 
 export const alt = `${SITE_NAME} — ${SITE_DESCRIPTION}`;
 export const size = { width: 1200, height: 630 };
@@ -50,14 +55,26 @@ export default function OpengraphImage() {
         <div
           style={{
             display: "flex",
-            fontSize: 68,
+            fontSize: 72,
             lineHeight: 1.1,
             color: "#FDF3F7",
             fontWeight: 600,
             letterSpacing: "-0.02em",
           }}
         >
-          {SITE_NAME}
+          {SITE_TITLE}
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            fontSize: 46,
+            lineHeight: 1.2,
+            color: "#F3B9D8",
+            fontStyle: "italic",
+          }}
+        >
+          {SITE_NAME_FULL}
         </div>
 
         <div style={{ display: "flex", width: 160, height: 2, backgroundColor: "#A80090" }} />

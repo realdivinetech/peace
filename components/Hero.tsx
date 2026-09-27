@@ -58,6 +58,13 @@ export default function Hero() {
             </motion.h1>
 
             <motion.p
+              {...rise(0.28)}
+              className="font-serif italic text-2xl sm:text-3xl lg:text-4xl text-gold-soft tracking-wide leading-tight mb-6"
+            >
+              {hero.name}
+            </motion.p>
+
+            <motion.p
               {...rise(0.34)}
               className="font-serif italic text-xl sm:text-2xl text-lavender-soft/90 leading-relaxed mb-8 max-w-xl"
             >
