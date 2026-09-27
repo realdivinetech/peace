@@ -42,9 +42,17 @@ export default function MusicPlayer({ music }: MusicPlayerProps) {
     : { type: "spring" as const, stiffness: 380, damping: 30 };
 
   // Browsers refuse audible autoplay until the visitor has interacted with the
-  // page, so a true "plays on load" is impossible. This starts playback on the
-  // FIRST interaction of any kind (tap, click, key, scroll) so it feels
-  // automatic, without forcing her to find a button first.
+  // page, so a true "plays on load" is impossible for everyone. We get as close
+  // as the platform allows, in three layers:
+  //
+  //   1. try to play the moment the element mounts (works for returning visitors
+  //      and browsers with autoplay permitted),
+  //   2. otherwise start on the FIRST real user gesture anywhere on the page —
+  //      tap, click, key or a finished scroll (the finger lifting),
+  //   3. never give up on a rejected attempt: a scroll event or a Safari
+  //      pointerdown are not activation triggers, so the listener must survive
+  //      the failure and try again on the next gesture instead of being
+  //      consumed by a `once` handler.
   const startPlayback = useCallback(async () => {
     const audio = audioRef.current;
     if (!audio) return false;
@@ -78,24 +86,35 @@ export default function MusicPlayer({ music }: MusicPlayerProps) {
 
   useEffect(() => {
     if (started) return;
-    const begin = () => {
-      void startPlayback();
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    let cancelled = false;
+    const attempt = async () => {
+      if (cancelled) return;
+      if (await startPlayback()) detach();
     };
-    const opts = { once: true, passive: true } as const;
+
     const events = [
       "pointerdown",
-      "touchstart",
+      "pointerup",
+      "touchend",
       "keydown",
-      "scroll",
+      "click",
     ] as const;
-    for (const event of events) {
-      window.addEventListener(event, begin, opts);
+    const begin = () => void attempt();
+    const opts = { passive: true } as const;
+    function detach() {
+      cancelled = true;
+      for (const event of events) window.removeEventListener(event, begin);
     }
-    return () => {
-      for (const event of events) {
-        window.removeEventListener(event, begin);
-      }
-    };
+    for (const event of events) window.addEventListener(event, begin, opts);
+
+    // Layer 1 — attempt immediately; a silent rejection just leaves the
+    // gesture listeners in place.
+    void attempt();
+
+    return detach;
   }, [started, startPlayback]);
 
   const handlePillClick = useCallback(() => {

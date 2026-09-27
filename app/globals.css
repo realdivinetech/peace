@@ -15,7 +15,6 @@
 
   body {
     @apply min-h-screen;
-    background-attachment: fixed;
   }
 
   ::selection {
@@ -161,6 +160,38 @@
   }
   .mask-fade-bottom {
     mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  }
+}
+
+/* Floating hearts: compositor-driven CSS animation instead of a JS animation
+   loop, so the drift never touches the main thread while the page scrolls. */
+@keyframes heart-rise {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, -120vh, 0);
+    opacity: var(--heart-opacity, 0.3);
+  }
+}
+
+/* Mobile scroll performance: drop per-frame backdrop sampling and decorative
+   blur layers on small screens — both force a repaint on every scroll frame. */
+@media (max-width: 639px) {
+  *,
+  *::before,
+  *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .blur-xl,
+  .blur-2xl,
+  .blur-3xl,
+  .blur-\[110px\],
+  .blur-\[60px\] {
+    display: none !important;
   }
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 
 const SYMBOLS = ["💜", "🤍", "✨"] as const;
 const BASE_COUNT = 12;
@@ -89,7 +89,7 @@ export default function FloatingHearts({
             {h.symbol}
           </span>
         ) : (
-          <motion.span
+          <span
             key={h.id}
             style={{
               position: "absolute",
@@ -97,18 +97,12 @@ export default function FloatingHearts({
               bottom: 0,
               fontSize: `${h.size}px`,
               opacity: h.opacity,
-            }}
-            initial={{ y: 0, opacity: 0 }}
-            animate={{ y: "-120vh", opacity: h.opacity }}
-            transition={{
-              duration: h.duration,
-              repeat: Infinity,
-              ease: "linear",
-              delay: h.delay,
-            }}
+              "--heart-opacity": h.opacity,
+              animation: `heart-rise ${h.duration}s linear ${h.delay}s infinite`,
+            } as React.CSSProperties}
           >
             {h.symbol}
-          </motion.span>
+          </span>
         )
       )}
     </div>

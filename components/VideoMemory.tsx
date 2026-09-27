@@ -1,9 +1,85 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
 import type { VideoMemory } from "@/content/types";
+
+/**
+ * Autoplaying memory that only decodes while it is actually on screen — on a
+ * very long mobile page, off-screen videos are a constant drain on the scroll
+ * budget. A manual pause by the viewer is respected and never overridden.
+ */
+function AutoplayVideo({
+  src,
+  poster,
+  label,
+  circle,
+}: {
+  src: string;
+  poster: string;
+  label: string;
+  circle: boolean;
+}) {
+  const ref = useRef<HTMLVideoElement | null>(null);
+  const ourPauseAt = useRef(0);
+  const userPaused = useRef(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const onPause = () => {
+      if (Date.now() - ourPauseAt.current > 400) userPaused.current = true;
+    };
+    const onPlay = () => {
+      userPaused.current = false;
+    };
+    el.addEventListener("pause", onPause);
+    el.addEventListener("play", onPlay);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) {
+          if (!el.paused) {
+            ourPauseAt.current = Date.now();
+            el.pause();
+          }
+        } else if (!userPaused.current && el.paused) {
+          void el.play().catch(() => {});
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      el.removeEventListener("pause", onPause);
+      el.removeEventListener("play", onPlay);
+    };
+  }, []);
+
+  return (
+    <video
+      ref={ref}
+      autoPlay
+      muted
+      loop
+      playsInline
+      controls
+      preload="metadata"
+      poster={poster}
+      src={src}
+      aria-label={label}
+      className={`w-full h-full bg-black ${
+        // The note's circle sits centred in a 360x640 frame; 52%
+        // lines the square crop up with it instead of clipping it.
+        circle ? "object-cover object-[center_52%]" : "object-cover"
+      }`}
+    />
+  );
+}
 
 interface VideoMemoryProps {
   videos: VideoMemory[];
@@ -45,23 +121,11 @@ export default function VideoMemory({ videos }: VideoMemoryProps) {
               }
             >
               {video.autoplay ? (
-                <video
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  controls
-                  preload="metadata"
-                  poster={video.poster.src}
+                <AutoplayVideo
                   src={video.src}
-                  aria-label={video.title}
-                  className={`w-full h-full bg-black ${
-                    // The note's circle sits centred in a 360x640 frame; 52%
-                    // lines the square crop up with it instead of clipping it.
-                    circles
-                      ? "object-cover object-[center_52%]"
-                      : "object-cover"
-                  }`}
+                  poster={video.poster.src}
+                  label={video.title}
+                  circle={circles}
                 />
               ) : !isPlaying ? (
                 <button
