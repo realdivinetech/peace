@@ -107,9 +107,9 @@ export const publicContent: PublicConfig = {
     },
     {
       id: "p3",
-      ...pub("IMG-20250928-WA0006", 1200, 1500),
-      alt: "Laughing the way only you laugh.",
-      caption: "Laughter that rearranges the room.",
+      ...pub("IMG-20250824-WA0071", 810, 1013),
+      alt: "Standing in your circle-print dress and grey headwrap while the gathering carries on behind you.",
+      caption: "Everybody else was mingling. You were the view.",
     },
     {
       id: "p4",
