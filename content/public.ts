@@ -135,7 +135,7 @@ export const publicContent: PublicConfig = {
   music: {
     title: "Birthday Music",
     src: `https://res.cloudinary.com/${CLOUD}/video/upload/f_mp3,q_auto/your-love.mp3`,
-    callToAction: "Tap for music",
+    callToAction: "Tap anywhere to play",
   },
 };
 

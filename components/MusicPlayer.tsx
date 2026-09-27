@@ -14,7 +14,6 @@ interface MusicPlayerProps {
 
 export default function MusicPlayer({ music }: MusicPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const prevSrcRef = useRef(music.src);
   const shouldReduceMotion = useReducedMotion();
   const { playing, started, expanded, setPlaying, setStarted, setExpanded } =
     useMusic();
@@ -42,17 +41,14 @@ export default function MusicPlayer({ music }: MusicPlayerProps) {
     : { type: "spring" as const, stiffness: 380, damping: 30 };
 
   // Browsers refuse audible autoplay until the visitor has interacted with the
-  // page, so a true "plays on load" is impossible for everyone. We get as close
-  // as the platform allows, in three layers:
-  //
-  //   1. try to play the moment the element mounts (works for returning visitors
-  //      and browsers with autoplay permitted),
-  //   2. otherwise start on the FIRST real user gesture anywhere on the page —
-  //      tap, click, key or a finished scroll (the finger lifting),
-  //   3. never give up on a rejected attempt: a scroll event or a Safari
-  //      pointerdown are not activation triggers, so the listener must survive
-  //      the failure and try again on the next gesture instead of being
-  //      consumed by a `once` handler.
+  // page, so a true "plays on load" is impossible for a cold visit on any
+  // browser. Two things are true at once, though: the visitor usually taps
+  // straight away, and on Android a gesture-less play() is allowed to "succeed"
+  // as muted playback — which shows as "Playing" with no sound. So the rule is:
+  // never attempt playback without a real gesture, and never stop retrying until
+  // one succeeds. The listeners are never consumed by a failure, because a
+  // scroll and a Safari pointerdown are not activation triggers — only the
+  // pointerup/touchend/click/keydown that follows them is.
   const startPlayback = useCallback(async () => {
     const audio = audioRef.current;
     if (!audio) return false;
@@ -75,14 +71,21 @@ export default function MusicPlayer({ music }: MusicPlayerProps) {
 
   // The shared playback state survives client-side navigation, so arriving on
   // a page with a different track would otherwise inherit `started` from the
-  // previous one and never auto-start. Re-arm whenever the track changes.
+  // previous one and never auto-start. Reconcile against the element instead of
+  // a ref: every route mounts a *new* <audio>, so on arrival the element is the
+  // only honest source of truth. Without this the card would still read
+  // "Playing…" for a track that is sitting silently paused.
   useEffect(() => {
-    if (prevSrcRef.current === music.src) return;
-    prevSrcRef.current = music.src;
-    setStarted(false);
-    setPlaying(false);
-    setExpanded(false);
-  }, [music.src, setStarted, setPlaying, setExpanded]);
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      setStarted(false);
+      setPlaying(false);
+    } else {
+      setStarted(true);
+      setPlaying(true);
+    }
+  }, [music.src, setStarted, setPlaying]);
 
   useEffect(() => {
     if (started) return;
@@ -110,9 +113,12 @@ export default function MusicPlayer({ music }: MusicPlayerProps) {
     }
     for (const event of events) window.addEventListener(event, begin, opts);
 
-    // Layer 1 — attempt immediately; a silent rejection just leaves the
-    // gesture listeners in place.
-    void attempt();
+    // Start on arrival ONLY when this document was already activated — i.e. the
+    // visitor got here by tapping through the site, so playback is genuinely
+    // allowed. A cold load is deliberately left silent: on Android a gesture-less
+    // play() is allowed to "succeed" as muted playback, which leaves the track
+    // reporting "Playing" with no sound until someone hits pause then play.
+    if (navigator.userActivation?.hasBeenActive) void attempt();
 
     return detach;
   }, [started, startPlayback]);
