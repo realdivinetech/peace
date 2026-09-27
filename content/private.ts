@@ -265,7 +265,7 @@ export const privateContent: PrivateConfig = {
               id: "lb-3",
               ...pvtFit("IMG-20250928-WA0096", 1927, 2560),
               alt: "Me at the restaurant table in my green shirt.",
-              caption: "We said we would leave after one plate.",
+              caption: "I went the extra mile for this — and it was worth every step.",
               category: "last-birthday",
             },
           ],
@@ -431,8 +431,6 @@ export const privateContent: PrivateConfig = {
   ],
   reasonsHeading: {
     eyebrow: "A list I will never finish writing",
-    title: "Why You Matter To Me",
-    lead: "This list will never be finished. I will keep finding new things to add for the rest of my life.",
   },
   reasons: [
     {

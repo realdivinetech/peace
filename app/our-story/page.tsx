@@ -59,20 +59,14 @@ export default async function OurStoryPage() {
             />
           ))}
 
-          <section aria-labelledby="reasons-heading">
+          {/* Chapter Six already carries this heading and its lead, so the list
+              opens with the pill alone — a second "Why You Matter To Me" stacked
+              underneath the first read as a stutter. */}
+          <section aria-label="Reasons you matter to me">
             <header className="mb-10 sm:mb-14 text-center">
-              <p className="eyebrow mb-5">
+              <p className="eyebrow">
                 <Sparkles className="h-3 w-3 inline mr-2 -mt-0.5" aria-hidden />
                 {reasonsHeading.eyebrow}
-              </p>
-              <h2
-                id="reasons-heading"
-                className="section-title text-balance mb-4"
-              >
-                {reasonsHeading.title}
-              </h2>
-              <p className="max-w-3xl mx-auto font-serif italic text-xl sm:text-2xl text-purple-800/85 leading-[1.7]">
-                {reasonsHeading.lead}
               </p>
             </header>
             <ReasonsGrid reasons={reasons} />

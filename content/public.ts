@@ -46,6 +46,54 @@ export const publicContent: PublicConfig = {
   },
   publicPhotos: [
     {
+      id: "p01",
+      ...pub("IMG-20260927-WA0001", 810, 1013),
+      alt: "Leaning against the wall, one hand in your pocket.",
+      caption: "Cool without trying.",
+    },
+    {
+      id: "p02",
+      ...pub("IMG-20260927-WA0002", 607, 759),
+      alt: "Full length by the wall in your white shirt and ankara skirt.",
+      caption: "The skirt did all the talking.",
+    },
+    {
+      id: "p03",
+      ...pub("IMG-20260927-WA0003", 607, 759),
+      alt: "Smiling at the camera indoors, hand resting near your face.",
+      caption: "Caught mid-laugh again.",
+    },
+    {
+      id: "p04",
+      ...pub("IMG-20260927-WA0004", 607, 759),
+      alt: "Arms folded, grinning, indoors.",
+      caption: "Arms folded like you already know.",
+    },
+    {
+      id: "p05",
+      ...pub("IMG-20260927-WA0005", 810, 1013),
+      alt: "White shirt, bow tie and ankara skirt by the fence.",
+      caption: "Bow tie on, day made.",
+    },
+    {
+      id: "p06",
+      ...pub("IMG-20260927-WA0006", 810, 1013),
+      alt: "Leaning on the fence with your phone in hand.",
+      caption: "Unbothered, phone in hand.",
+    },
+    {
+      id: "p07",
+      ...pub("IMG-20260927-WA0007", 810, 1013),
+      alt: "White dress, black beret, eyes closed in the green.",
+      caption: "Eyes closed, smiling at nothing.",
+    },
+    {
+      id: "p08",
+      ...pub("IMG-20260927-WA0008", 810, 1013),
+      alt: "Sunglasses and a beret, adjusting your shades in the flowers.",
+      caption: "Sun out, shades on.",
+    },
+    {
       id: "p1",
       ...pub("IMG-20250928-WA0003", 1200, 1500),
       alt: "A portrait that needs no introduction.",

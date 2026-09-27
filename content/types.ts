@@ -141,8 +141,12 @@ export interface UnlockGateContent {
 
 export interface SectionHeading {
   eyebrow: string;
-  title: string;
-  lead: string;
+  /**
+   * Optional because the "Why You Matter To Me" list opens under a chapter that
+   * already renders both of these — only the pill is needed there.
+   */
+  title?: string;
+  lead?: string;
 }
 
 export interface MusicConfig {
