@@ -1,0 +1,16 @@
+# Normalise line endings: keep LF everywhere.
+# Next.js/Vercel build on Linux, and mixing CRLF into files only creates noisy
+# diffs and "will be replaced by CRLF" warnings on Windows checkouts.
+* text=auto eol=lf
+
+# Binary assets must never be touched.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.mp3 binary
+*.mp4 binary
+*.ico binary
+*.woff binary
+*.woff2 binary
