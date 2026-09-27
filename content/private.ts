@@ -40,6 +40,13 @@ const videoUrl = (publicId: string) =>
   `https://res.cloudinary.com/${CLOUD}/video/upload/q_auto,f_auto/${publicId}`;
 
 /**
+ * Autoplay videos are capped at 720px wide and encoded once per delivery, so a
+ * 40MB camera original never has to finish downloading before it can move.
+ */
+const autoVideoUrl = (publicId: string) =>
+  `https://res.cloudinary.com/${CLOUD}/video/upload/w_720,c_limit,q_auto,f_auto,vc_auto/${publicId}`;
+
+/**
  * First frame of a video, at the video's own aspect ratio, so the player
  * container can size itself from the poster instead of assuming 16:9.
  */
@@ -78,8 +85,8 @@ export const privateContent: PrivateConfig = {
             "Then we started talking. Almost every time, about everything — the serious things, the silly things, the kind of conversations that end at an hour when responsible people are asleep. It was easy in a way that nothing else in my life had ever been easy. No pretending. No rehearsing. No carefully managed version of me. Just us, talking, and the slow realisation that I had found someone I never wanted to stop talking to.",
           ],
           image: {
-            ...pvtFit("IMG-20250817-WA0016", 810, 1080),
-            alt: "A photograph from around the time we first met.",
+            ...pvtFit("IMG-20251010-WA0029", 1920, 2560),
+            alt: "The two of us standing together in a green field.",
             caption: "I didn't know yet that the day would matter.",
           },
         },
@@ -141,6 +148,17 @@ export const privateContent: PrivateConfig = {
             alt: "An early photograph of you.",
             caption: "Before I called you mine. Before I knew how.",
           },
+          videos: [
+            {
+              id: "v-early",
+              title: "Us being happy together",
+              caption:
+                "No occasion and no plan. Just one of the first afternoons I would happily live inside again.",
+              src: autoVideoUrl("VID_20250913_154449"),
+              poster: videoPoster("VID_20250913_154449", 1080, 1920),
+              autoplay: true,
+            },
+          ],
         },
         {
           heading: "The proof I did not have to think about",
@@ -188,6 +206,28 @@ export const privateContent: PrivateConfig = {
               alt: "An ordinary day that I still think about.",
               caption: "You were tired. You were beautiful.",
               category: "random",
+            },
+          ],
+          videos: [
+            {
+              id: "vn-1",
+              title: "A video note from you",
+              caption:
+                "The circular kind you send when a text will not be enough. I have watched this one more times than I will admit.",
+              src: videoUrl("PTV-20260301-WA0032"),
+              poster: videoPoster("PTV-20260301-WA0032", 360, 640, 480),
+              autoplay: true,
+              shape: "circle",
+            },
+            {
+              id: "vn-2",
+              title: "Another one, just because",
+              caption:
+                "You in a frame, on a day that needed nothing else from it.",
+              src: videoUrl("PTV-20260303-WA0003"),
+              poster: videoPoster("PTV-20260303-WA0003", 360, 640, 480),
+              autoplay: true,
+              shape: "circle",
             },
           ],
         },
@@ -307,6 +347,15 @@ export const privateContent: PrivateConfig = {
               src: videoUrl("VID-20260104-WA0018"),
               poster: videoPoster("VID-20260104-WA0018", 720, 1280),
               durationLabel: "0:31",
+            },
+            {
+              id: "v3",
+              title: "One of the happiest videos of us",
+              caption:
+                "This one starts on your face and gets better from there. It plays by itself because I never want to press play on it manually again.",
+              src: autoVideoUrl("VID_20260222_155747"),
+              poster: videoPoster("VID_20260222_155747", 1080, 1920),
+              autoplay: true,
             },
           ],
         },

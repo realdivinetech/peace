@@ -197,8 +197,9 @@ export default function WishesBox() {
               <div className="space-y-2">
                 <label
                   htmlFor="wish-website"
-                  className="block text-xs font-semibold uppercase tracking-[0.2em] text-purple-950/60"
+                  className="hidden"
                   aria-hidden="true"
+                  tabIndex={-1}
                 >
                   Website
                 </label>

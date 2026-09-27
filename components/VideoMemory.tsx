@@ -11,23 +11,59 @@ interface VideoMemoryProps {
 
 export default function VideoMemory({ videos }: VideoMemoryProps) {
   const [playingId, setPlayingId] = useState<string | null>(null);
+  // WhatsApp video notes already arrive as a circle inside a black portrait
+  // frame, so they are re-framed into a true circle instead of a tall black card.
+  const circles = videos.every((video) => video.shape === "circle");
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+    <div
+      className={
+        circles
+          ? "grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto"
+          : "grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"
+      }
+    >
       {videos.map((video) => {
         const isPlaying = playingId === video.id;
         return (
           <figure
             key={video.id}
-            className="group relative rounded-2xl overflow-hidden bg-purple-900 shadow-card border border-purple-200/50"
+            className={`group relative rounded-2xl overflow-hidden shadow-card border border-purple-200/50 ${
+              circles ? "bg-cream pt-5 pb-4" : "bg-purple-900"
+            }`}
           >
             <div
-              className="relative"
-              style={{
-                aspectRatio: `${video.poster.width} / ${video.poster.height}`,
-              }}
+              className={
+                circles
+                  ? "relative mx-auto w-44 sm:w-52 aspect-square rounded-full overflow-hidden ring-2 ring-gold/50 shadow-romantic"
+                  : "relative"
+              }
+              style={
+                circles
+                  ? undefined
+                  : { aspectRatio: `${video.poster.width} / ${video.poster.height}` }
+              }
             >
-              {!isPlaying ? (
+              {video.autoplay ? (
+                <video
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  controls
+                  preload="metadata"
+                  poster={video.poster.src}
+                  src={video.src}
+                  aria-label={video.title}
+                  className={`w-full h-full bg-black ${
+                    // The note's circle sits centred in a 360x640 frame; 52%
+                    // lines the square crop up with it instead of clipping it.
+                    circles
+                      ? "object-cover object-[center_52%]"
+                      : "object-cover"
+                  }`}
+                />
+              ) : !isPlaying ? (
                 <button
                   type="button"
                   onClick={() => setPlayingId(video.id)}
@@ -61,19 +97,18 @@ export default function VideoMemory({ videos }: VideoMemoryProps) {
                   )}
                 </button>
               ) : (
-                  <video
-                    controls
-                    preload="metadata"
-                    playsInline
-                    poster={video.poster.src}
-                    src={video.src}
-                    className="w-full h-full object-cover bg-black"
-                    autoPlay
-                  />
-
+                <video
+                  controls
+                  preload="metadata"
+                  playsInline
+                  poster={video.poster.src}
+                  src={video.src}
+                  className="w-full h-full object-cover bg-black"
+                  autoPlay
+                />
               )}
             </div>
-            <figcaption className="p-4 sm:p-5">
+            <figcaption className={`bg-cream ${circles ? "px-5 pt-4 text-center" : "p-4 sm:p-5"}`}>
               <h4 className="font-serif text-xl text-purple-950 leading-tight">
                 {video.title}
               </h4>

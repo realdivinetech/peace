@@ -64,6 +64,10 @@ export interface VideoMemory {
   src: string;
   poster: MediaAsset;
   durationLabel?: string;
+  /** Plays muted as soon as it scrolls into view, instead of waiting for a tap. */
+  autoplay?: boolean;
+  /** Circular video note: re-framed into a true circle instead of a portrait card. */
+  shape?: "circle";
 }
 
 export interface StoryChapter {

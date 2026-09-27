@@ -103,6 +103,55 @@
   }
 }
 
+/* Swiper's shipped controls are bright blue; dress them to the palette.
+   Scoped under `.swiper` so these beat Swiper's own stylesheet no matter
+   which one the bundler emits last. */
+.swiper {
+  --swiper-theme-color: #6b005c;
+  --swiper-navigation-color: #6b005c;
+  --swiper-pagination-color: #b4007f;
+}
+
+.swiper .swiper-button-next,
+.swiper .swiper-button-prev {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  background: rgba(255, 252, 253, 0.88);
+  color: #6b005c;
+  box-shadow: 0 8px 20px rgba(45, 6, 51, 0.28);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.swiper .swiper-button-next:hover,
+.swiper .swiper-button-prev:hover {
+  background: rgba(255, 252, 253, 1);
+  transform: scale(1.06);
+}
+
+.swiper .swiper-button-next::after,
+.swiper .swiper-button-prev::after {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.swiper .swiper-button-next:disabled,
+.swiper .swiper-button-prev:disabled {
+  opacity: 0.35;
+}
+
+.swiper .swiper-pagination-bullet {
+  background: #6b005c;
+  opacity: 0.3;
+}
+
+.swiper .swiper-pagination-bullet-active {
+  background: #b4007f;
+  opacity: 1;
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
