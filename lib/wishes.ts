@@ -53,12 +53,19 @@ export function normaliseWish(
 ): { name: string; message: string } {
   const clean = (value: unknown) => {
     if (typeof value !== "string") return "";
+    const text = value.replace(/\r\n?/g, "\n");
     let out = "";
-    for (const ch of value) {
+    for (const ch of text) {
       const code = ch.codePointAt(0) || 0;
-      out += code < 32 || code === 127 ? " " : ch;
+      // Line breaks survive so the wall can render a wish the way it was typed;
+      // every other control character becomes an ordinary space.
+      out += code === 10 ? "\n" : code < 32 || code === 127 ? " " : ch;
     }
-    return out.replace(/\s+/g, " ").trim();
+    return out
+      .replace(/[^\S\n]+/g, " ")
+      .replace(/ *\n( *)/g, "\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
   };
 
   const safeName = clean(name).slice(0, MAX_NAME_LENGTH);

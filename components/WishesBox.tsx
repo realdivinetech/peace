@@ -45,6 +45,7 @@ export default function WishesBox() {
   const [status, setStatus] = useState<Status>("idle");
   const [notice, setNotice] = useState("");
   const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const reveal = (delay: number) =>
@@ -60,7 +61,10 @@ export default function WishesBox() {
   const load = useCallback(async () => {
     try {
       const response = await fetch("/api/wishes", { cache: "no-store" });
-      if (!response.ok) return;
+      if (!response.ok) {
+        setFailed(true);
+        return;
+      }
       const data = (await response.json()) as {
         success?: boolean;
         wishes?: Wish[];
@@ -68,9 +72,13 @@ export default function WishesBox() {
       if (data.success && Array.isArray(data.wishes)) {
         setList(data.wishes);
         setLoaded(true);
+        setFailed(false);
+      } else {
+        setFailed(true);
       }
     } catch {
-      // Polling is best-effort; the wall still renders with what it has.
+      // Polling is best-effort; a later poll can still recover the wall.
+      setFailed(true);
     }
   }, []);
 
@@ -86,6 +94,18 @@ export default function WishesBox() {
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (status === "posting") return;
+
+    if (!name.trim()) {
+      setNotice(wishes.nameRequiredLabel);
+      setStatus("error");
+      return;
+    }
+
+    if (!message.trim()) {
+      setNotice(wishes.messageRequiredLabel);
+      setStatus("error");
+      return;
+    }
 
     if (message.trim().length > MAX_MESSAGE_LENGTH) {
       setNotice(wishes.tooLongLabel);
@@ -280,11 +300,19 @@ export default function WishesBox() {
         </motion.div>
 
         <div className="mx-auto mt-10 max-w-4xl space-y-4">
-          {!loaded && (
-            <p className="text-center font-serif text-sm text-purple-950/50">
-              Loading wishes…
-            </p>
-          )}
+          {!loaded &&
+            (failed ? (
+              <p
+                role="status"
+                className="text-center font-serif text-base text-rose-600/90"
+              >
+                {wishes.loadErrorLabel}
+              </p>
+            ) : (
+              <p className="text-center font-serif text-sm text-purple-950/50">
+                Loading wishes…
+              </p>
+            ))}
 
           {loaded && list.length === 0 && (
             <p className="text-center font-serif text-base text-purple-950/60">

@@ -158,6 +158,9 @@ export const publicContent: PublicConfig = {
     errorLabel: "That didn’t send. Please try once more.",
     tooLongLabel: "A little shorter, please — under 400 characters.",
     refreshLabel: "Refresh wishes",
+    loadErrorLabel: "The wishes could not load just now. Tap Refresh to try again.",
+    nameRequiredLabel: "Add your name first.",
+    messageRequiredLabel: "Write your wish first.",
   },
   privateTeaser: {
     eyebrow: "One more thing",

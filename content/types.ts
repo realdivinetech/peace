@@ -172,6 +172,10 @@ export interface WishesContent {
   errorLabel: string;
   tooLongLabel: string;
   refreshLabel: string;
+  /** Shown before the wall has ever loaded, when the first fetch failed. */
+  loadErrorLabel: string;
+  nameRequiredLabel: string;
+  messageRequiredLabel: string;
 }
 
 export interface PublicConfig {

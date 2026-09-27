@@ -57,11 +57,8 @@ export async function GET() {
     if (error instanceof WishesConfigError) {
       return errorResponse(503, "Wishes are not configured on this deployment.");
     }
-    const detail = error instanceof Error ? error.message.slice(0, 200) : "";
-    return NextResponse.json(
-      { success: false, error: "Could not load wishes right now.", detail },
-      { status: 502 }
-    );
+    console.error("[wishes] list failed:", error);
+    return errorResponse(502, "Could not load wishes right now.");
   }
 }
 
@@ -103,10 +100,7 @@ export async function POST(request: NextRequest) {
     if (error instanceof WishesConfigError) {
       return errorResponse(503, "Wishes are not configured on this deployment.");
     }
-    const detail = error instanceof Error ? error.message.slice(0, 200) : "";
-    return NextResponse.json(
-      { success: false, error: "Could not save your wish right now.", detail },
-      { status: 502 }
-    );
+    console.error("[wishes] save failed:", error);
+    return errorResponse(502, "Could not save your wish right now.");
   }
 }
