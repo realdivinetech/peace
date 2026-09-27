@@ -45,7 +45,6 @@ export default async function OurStoryPage() {
 
   const narrativeChapters = chapters.slice(0, 6);
   const godChapter = chapters[6];
-  const letterChapter = chapters[7];
 
   return (
     <PrivateStoryApp intro={intro}>
@@ -135,8 +134,6 @@ export default async function OurStoryPage() {
               </p>
             </article>
           </section>
-
-          {letterChapter && <StoryChapter chapter={letterChapter} />}
 
           <section aria-labelledby="letter-heading">
             <header className="mb-10 sm:mb-14 text-center">

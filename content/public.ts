@@ -139,7 +139,7 @@ export const publicContent: PublicConfig = {
       id: "p8",
       ...pub("IMG-20250928-WA0001", 1200, 1500),
       alt: "Full length, blue gown, holding the night together.",
-      caption: "Here's to another year.",
+      caption: "Here’s to another year.",
     },
   ],
   wishes: {
@@ -155,7 +155,7 @@ export const publicContent: PublicConfig = {
     emptyState: "No wishes yet. Be the first to say something kind.",
     countLabel: (n: number) => (n === 1 ? "1 wish" : `${n} wishes`),
     successLabel: "Your wish is up. Thank you.",
-    errorLabel: "That didn't send. Please try once more.",
+    errorLabel: "That didn’t send. Please try once more.",
     tooLongLabel: "A little shorter, please — under 400 characters.",
     refreshLabel: "Refresh wishes",
   },
