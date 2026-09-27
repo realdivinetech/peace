@@ -5,12 +5,15 @@ import WishesBox from "@/components/WishesBox";
 import PrivateTeaser from "@/components/PrivateTeaser";
 import MusicPlayer from "@/components/MusicPlayer";
 import { publicContent } from "@/content/public";
+import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: publicContent.hero.greeting,
+  // `absolute` keeps the root layout's "· Happy Birthday" template off the
+  // home tab, which would otherwise read "Happy Birthday · Happy Birthday".
+  title: { absolute: SITE_NAME },
   description: publicContent.hero.tagline,
   openGraph: {
-    title: publicContent.hero.greeting,
+    title: SITE_NAME,
     description: publicContent.hero.tagline,
     type: "website",
   },

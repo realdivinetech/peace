@@ -48,14 +48,14 @@ export const publicContent: PublicConfig = {
     {
       id: "p01",
       ...pub("IMG-20260927-WA0001", 810, 1013),
-      alt: "Leaning against the wall, one hand in your pocket.",
+      alt: "Standing against the wall in a grey tee and blue trousers, glasses on, phone in hand.",
       caption: "Cool without trying.",
     },
     {
       id: "p02",
       ...pub("IMG-20260927-WA0002", 607, 759),
-      alt: "Full length by the wall in your white shirt and ankara skirt.",
-      caption: "The skirt did all the talking.",
+      alt: "Black-and-white close-up of your smile, glasses on and hair clipped back.",
+      caption: "Black and white, still the brightest.",
     },
     {
       id: "p03",
@@ -72,20 +72,20 @@ export const publicContent: PublicConfig = {
     {
       id: "p05",
       ...pub("IMG-20260927-WA0005", 810, 1013),
-      alt: "White shirt, bow tie and ankara skirt by the fence.",
+      alt: "White shirt, bow tie and ankara skirt, blazer on, standing by the fence.",
       caption: "Bow tie on, day made.",
     },
     {
       id: "p06",
       ...pub("IMG-20260927-WA0006", 810, 1013),
-      alt: "Leaning on the fence with your phone in hand.",
-      caption: "Unbothered, phone in hand.",
+      alt: "Full length by the wall, handbag held in both hands and bow tie straight.",
+      caption: "Waiting on nobody.",
     },
     {
       id: "p07",
       ...pub("IMG-20260927-WA0007", 810, 1013),
-      alt: "White dress, black beret, eyes closed in the green.",
-      caption: "Eyes closed, smiling at nothing.",
+      alt: "White dress, black beret and blazer, looking down with a soft smile in the green.",
+      caption: "Smiling at something only you can see.",
     },
     {
       id: "p08",
@@ -102,7 +102,7 @@ export const publicContent: PublicConfig = {
     {
       id: "p2",
       ...pub("IMG-20260313-WA0031", 1200, 1500),
-      alt: "You in your purple, gold headwrap, all smile.",
+      alt: "You in your purple tie-dye dress and pale blue headwrap, all smile.",
       caption: "Dressed like the day mattered.",
     },
     {

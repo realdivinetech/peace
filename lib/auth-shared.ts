@@ -14,7 +14,7 @@ export const COOKIE_VALUE_PREFIX = "ok:";
 export const COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 7;
 
 /** Deliberately vague: must never hint at what the password is. */
-export const GENERIC_ERROR = "That wasn't quite right.";
+export const GENERIC_ERROR = "That wasn’t quite right.";
 
 /** Content-Type of the unlock request body. */
 export const UNLOCK_SUCCESS_REDIRECT = "/our-story";
