@@ -522,7 +522,7 @@ export const privateContent: PrivateConfig = {
     closing:
       "— written slowly, rewritten three times, and meant every single word of it.",
     media: {
-      ...pvtFit("IMG-20260111-WA0011", 810, 1080, 1600),
+      ...pvtFit("IMG-20260927-WA0009", 810, 1080, 1600),
       type: "image",
       alt: "The most recent photograph of you that I will include today. For now.",
     },
