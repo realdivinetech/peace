@@ -76,7 +76,7 @@ export default function Hero() {
               ))}
             </div>
 
-            <motion.div {...rise(0.86)}>
+            <motion.div {...rise(0.86)} className="flex flex-wrap items-center gap-x-6 gap-y-4">
               <Link href="#photos" className="btn-primary">
                 {hero.ctaPrimary}
                 <svg
@@ -93,6 +93,11 @@ export default function Hero() {
                   <path d="m19 12-7 7-7-7" />
                 </svg>
               </Link>
+              {hero.signOff && (
+                <span className="font-serif italic text-base sm:text-lg text-gold-soft/90 tracking-wide">
+                  {hero.signOff}
+                </span>
+              )}
             </motion.div>
           </div>
 

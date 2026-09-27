@@ -72,10 +72,10 @@ export const privateContent: PrivateConfig = {
         "Some people remember the exact minute. The exact weather. The exact thing the other person was wearing. For me it was quieter than that — like noticing light coming through a window you had walked past a hundred times.",
       sections: [
         {
-          heading: "The first time I noticed you",
+          heading: "The day you collected my number",
           paragraphs: [
-            "I don't think I have ever told you the whole truth about this. The first time I really saw you, I wasn't trying to. We were all somewhere ordinary — one of those days that starts like every other normal day — and then suddenly there you were, and the room felt quieter and louder at the same time, and I remember thinking: oh. So this is what people mean.",
-            "I didn't say anything. I told myself it was nothing. I told myself I was being dramatic. I told myself a lot of things that were not true, because it felt safer than admitting you had rearranged something inside me in the space of a single ordinary afternoon.",
+            "I have thought about this day more times than you might expect. We were in the prayer unit, and you came to collect my number — and the honest truth is that I had been planning to get yours that same day. You simply got there first. I remember telling myself it was a small thing. It was not a small thing. It was the beginning of everything I am writing to you tonight.",
+            "Then we started talking. Almost every time, about everything — the serious things, the silly things, the kind of conversations that end at an hour when responsible people are asleep. It was easy in a way that nothing else in my life had ever been easy. No pretending. No rehearsing. No carefully managed version of me. Just us, talking, and the slow realisation that I had found someone I never wanted to stop talking to.",
           ],
           image: {
             ...pvtFit("IMG-20250817-WA0016", 810, 1080),
@@ -84,30 +84,30 @@ export const privateContent: PrivateConfig = {
           },
         },
         {
-          heading: "The first real conversation",
+          heading: "When I knew it was more than that",
           paragraphs: [
-            "I don't think you remember the same parts that I do. That is one of my favourite things about us. You will tell a story about a day and I will have a completely different version, and somehow both of them are true, and somehow both of them are mine now.",
-            "What I do remember is how easy it was. How I didn't have to try. How I kept waiting for a silence that would feel awkward and it never arrived. How I left that conversation and checked my phone twice to make sure I hadn't imagined it.",
+            "Somewhere inside those conversations we noticed it — that we had a great deal in common. The same kind of heart. The same kind of faith. The same way of noticing the world. And then, before either of us had agreed to it, there were feelings. Real ones. The kind you cannot talk yourself out of.",
+            "I did not plan to fall for you. I was not even looking. But I did, quietly and completely, and I stopped pretending otherwise. You rearranged something inside me on an ordinary afternoon, and you have never put it back.",
           ],
           timeline: [
             {
               id: "tl-1",
-              label: "First time I noticed you",
-              text: "I didn't say anything. You were just... there. And I kept looking.",
+              label: "You collected my number",
+              text: "I had been planning to ask for yours that same day. You beat me to it.",
             },
             {
               id: "tl-2",
-              label: "The first conversation",
-              text: "Longer than it should have been. Neither of us was in a hurry.",
+              label: "We started talking",
+              text: "Almost every time. About anything. Neither of us ever ran out of words.",
             },
             {
               id: "tl-3",
-              label: "When I started getting attached",
-              text: "Slowly. Like getting used to daylight.",
+              label: "We found how much we had in common",
+              text: "The same kind of heart. I noticed it long before I admitted it.",
             },
             {
               id: "tl-4",
-              label: "When I realized you mattered",
+              label: "When the feelings became obvious",
               text: "A Tuesday. I was doing something completely unrelated and I thought of you and smiled and I thought: oh, no. This is real now.",
             },
             {
@@ -124,20 +124,32 @@ export const privateContent: PrivateConfig = {
       number: "Two",
       title: "Our Beginning",
       opening:
-        "Some stories begin loudly. Ours became beautiful quietly.",
+        "Some stories begin loudly. Ours became beautiful quietly. Neither of us went looking for it, and both of us are thanking God that it found us anyway.",
       sections: [
         {
           paragraphs: [
-            "I don't think either of us knew what we were doing at first. I think we were both just trying to be kind, and careful, and honest, and then one day we looked up and there was a whole thing between us that neither of us had quite planned on.",
-            "That is my favourite kind of love story. The kind that doesn't make a lot of noise. The kind that grows when you are not watching. The kind where one morning you wake up and realize the person you are texting first and last is the person you want to keep texting first and last for a very long time.",
+            "I need you to remember this with me, because it still amazes me. We were not expecting to be in a relationship. Not then, not with each other. We were two people who had started talking and had not yet admitted to ourselves what that was turning into. And then, in the middle of all that ordinary, God made it happen.",
+            "The key to your heart — and I have always known it was with the Holy Spirit — was released to me. That is the only way I can explain it. I did not charm my way in. I did not perform my way in. Something was opened, and I walked through it, and I have never once wanted to walk back out.",
+            "For about a week we were so obsessed with each other. The butterflies were too much — the good kind, the kind that make a grown man grin at his phone for no reason. You were the first thought and the last. Everything sounded better. Everything felt possible. If that was a phase, it never left, and I never asked it to.",
+            "Along the line we stepped it up properly. I informed the pastor, and he counselled us a little. And what he said settled something in both of us: that this was not a passing feeling, not a mood, not something to manage quietly on the side. It was something being built — slowly, deliberately, with God in the middle of it.",
           ],
           quote: {
-            text: "Some stories begin loudly. Ours became beautiful quietly.",
+            text: "The key to your heart was with the Holy Spirit, and it was released to me.",
           },
           image: {
             ...pvtFit("IMG-20251009-WA0013", 1920, 2560),
-            alt: "An early photograph of the two of us.",
+            alt: "An early photograph of you.",
             caption: "Before I called you mine. Before I knew how.",
+          },
+        },
+        {
+          heading: "The proof I did not have to think about",
+          paragraphs: [
+            "I gave you the only sneakers I have ever had and bought with my own money. It was not easy — they cost me something real, and there was no cupboard full of them waiting behind me. But giving them to you felt very easy anyway, and that is exactly how I knew. You do not think your way into a decision like that. You just know.",
+            "I mentioned it to my mum, and she was delighted. That mattered to me more than I let on at the time, because my mother does not hand out delight carelessly. She was delighted, and I thought: alright then. This is the one.",
+          ],
+          quote: {
+            text: "Nobody gives away the only pair they ever bought unless they have already decided she is the one.",
           },
         },
       ],
@@ -197,8 +209,8 @@ export const privateContent: PrivateConfig = {
           photos: [
             {
               id: "lb-1",
-              ...pvtFit("IMG-20250928-WA0100", 1927, 2560),
-              alt: "The two of us standing together in front of the church.",
+              ...pvtFit("IMG-20250928-WA0092", 1927, 2560),
+              alt: "The two of us standing together outside the church.",
               caption: "Outside the church — you in blue, me in green.",
               category: "last-birthday",
             },
@@ -211,7 +223,7 @@ export const privateContent: PrivateConfig = {
             },
             {
               id: "lb-3",
-              ...pvtFit("IMG-20250928-WA0093", 810, 1080),
+              ...pvtFit("IMG-20250928-WA0096", 1927, 2560),
               alt: "Me at the restaurant table in my green shirt.",
               caption: "We said we would leave after one plate.",
               category: "last-birthday",
@@ -245,15 +257,15 @@ export const privateContent: PrivateConfig = {
             },
             {
               id: "r2",
-              ...pvtFit("IMG-20250914-WA0016", 1920, 2560),
-              alt: "A small moment I keep returning to.",
+              ...pvtFit("IMG-20250928-WA0008", 1920, 2560),
+              alt: "A photograph I nearly did not take.",
               caption: "I almost didn't take this. Thank God I did.",
               category: "random",
             },
             {
               id: "r3",
-              ...pvtFit("IMG-20251228-WA0013", 1920, 2560),
-              alt: "The two of us, somewhere I wish we still were.",
+              ...pvtFit("IMG-20250928-WA0091", 1920, 2560),
+              alt: "The two of us outside, both dressed up.",
               caption: "Us.",
               category: "us",
             },
@@ -266,17 +278,17 @@ export const privateContent: PrivateConfig = {
             },
             {
               id: "r5",
-              ...pvtFit("IMG-20250914-WA0020", 1920, 2560),
+              ...pvtFit("IMG-20250928-WA0007", 1920, 2560),
               alt: "A quiet photograph that means everything.",
-              caption: "Before anyone else was awake.",
+              caption: "Late at night, and still my favourite part of any day.",
               category: "relive",
             },
             {
               id: "r6",
               ...pvtFit("IMG-20251104-WA0015", 1920, 2560),
-              alt: "One of my favourite versions of us.",
+              alt: "You outdoors with your file, mid-walk.",
               caption: "I want a thousand more just like this.",
-              category: "us",
+              category: "relive",
             },
           ],
           videos: [
@@ -308,7 +320,7 @@ export const privateContent: PrivateConfig = {
       sections: [
         {
           paragraphs: [
-            "I could give you a list as long as every day we have ever spent together. But even six — six carefully chosen reasons — will have to be enough for today, because I don't think I could finish the real one before midnight.",
+            "I could give you a list as long as every day we have ever spent together. But even seven — seven carefully chosen reasons — will have to be enough for today, because I don't think I could finish the real one before midnight.",
           ],
         },
       ],
@@ -324,10 +336,16 @@ export const privateContent: PrivateConfig = {
           paragraphs: [
             "Anyone can love anyone, for a little while. Anyone can be kind, for an afternoon. Anyone can be patient, until they are tired of it. But the kind of love I want for us is the kind that outlives moods, and bad days, and disagreements, and the long slow unglamorous middle parts of a life together.",
             "That love doesn't come from me. It comes from somewhere better. And I have been praying, quietly and consistently, that we would both keep becoming the kind of people who are capable of receiving it.",
+            "We both know why we are here. We both know that this is God's will — we have known it for a while now. What was revealed to us, what we saw, what we keep coming back to: that is our conviction, and that conviction is the only reason we are still standing. Not stubbornness. Not habit. Conviction.",
+            "Our story has not been a smooth one, and I will not insult you by pretending it has. There have been days when it might have looked like there was no light at the end of the tunnel, especially after the mistake I made some time ago. I carry that. I am not writing around it. I know exactly what it cost you, and I am sorry.",
+            "But light is definitely at the end. I have never been more sure of anything: what God joined, and what He revealed, does not end in the dark. So I want to use this medium, this small quiet place I built for you, to say it plainly — please forgive me for anything I have done in the past that made me less than what you deserve. Love me the way I should be loved, the way I am learning to love you the way you want to be loved. I am not perfect. I am trying my best, and I will keep trying for as long as you let me.",
           ],
           verse: {
             reference: "Ecclesiastes 4:9–10",
             text: "Two are better than one, because they have a good reward for their toil. For if they fall, one will lift up his fellow. But woe to him who is alone when he falls and has not another to lift him up!",
+          },
+          quote: {
+            text: "What God joined, and what He revealed, does not end in the dark.",
           },
         },
       ],
@@ -348,11 +366,14 @@ export const privateContent: PrivateConfig = {
             "But I want you to know, here, in a place I have written slowly and carefully and with every single thing I know how to feel, that you are one of the very best parts of my entire life. Not the loudest part. Not the most impressive part. Not the part that people ask about first. But the softest. The steadiest. The part that makes the rest of everything make sense.",
             "Thank you for being patient with me. Thank you for letting me learn how to love you properly. Thank you for every conversation that lasted too late, every text I was happy to see, every time you saw me in a mood I didn't want to explain and loved me anyway. Thank you for being the kind of person I can trust with my quiet, my worries, my hopes, and the slow unformed parts of me that are still becoming something.",
             "I love you. Not the performative version of those words that people say on the internet. I mean them in the old, quiet, keep-my-promises way. I mean them on your best days and on the days you don't feel like yourself and on the days when loving anybody feels hard, including me.",
+            "You are one of the best things that has ever happened to me. Not one of the best things I have. One of the best things that happened to me — like weather, like luck, like grace. I did not arrange you. You arrived, and everything after you has been brighter.",
+            "I have never taken my own birthday seriously. Not since I was a child. I don't know why; it has always just been a date to me. But I will absolutely celebrate yours — for as long as it makes you happy, which I intend to be forever. Your day is a reminder that you arrived, and that the world got louder and warmer on the same afternoon.",
+            "Replacing you was never an option. There was never a version of my life in which I looked for another you, because there isn't one. You are not replaceable, you were not replaceable on the days I got it wrong, and you will not be replaceable on the days I get it wrong again. I choose you. Today, again, and however many tomorrows I am given.",
             "Happy Birthday, My Woman.",
             "Thank you for being born. Thank you for being you. Thank you for being mine.",
           ],
           quote: {
-            text: "Thank you for being the kind of person I can trust with my quiet.",
+            text: "Replacing you was never an option. You are not replaceable.",
             attribution: "Me, to you, always.",
           },
         },
@@ -395,6 +416,11 @@ export const privateContent: PrivateConfig = {
       title: "You are part of my favourite story.",
       body: "Not the story I tell other people. The story I quietly tell myself, at night, when I am reviewing my life and wondering if I am on the right path. You are in every good paragraph of that story.",
     },
+    {
+      id: 7,
+      title: "Replacing you was never an option.",
+      body: "There was never a shortlist. There was never a Plan B quietly waiting in the corner. On the days I was difficult, on the days I got it wrong — you were still the only name in the room. Some people are easy to imagine replacing. You are not, and I have stopped pretending I ever wanted to.",
+    },
   ],
   scripturesHeading: {
     eyebrow: "Words that have kept me grounded",
@@ -436,6 +462,8 @@ export const privateContent: PrivateConfig = {
       "If you are reading this paragraph, it means you made it through the rest of the page, and you are still here. That means something to me. More than I can quite say.",
       "I want you to know something that I don't think I have ever managed to actually say out loud without my heart getting in the way: before I met you, I didn't know what it felt like to be fully known and still liked anyway. I didn't know what it felt like to carry another person's joy around inside my own chest. I didn't know what it felt like to watch someone sleep, or eat, or talk to a stranger, or laugh too loud in public, and think: I want every possible version of this. Every single one.",
       "That is what you taught me. Without trying. Without a big speech. Just by being you — quietly, completely, unapologetically you.",
+      "I have told you this before and I will keep telling you until it settles permanently: you are irreplaceable. Not in the way people say it in songs. In the practical, daily, unglamorous way — in the way that I have met other people and still come home to your voice in my head. There is no upgrade. There is no better version of you waiting somewhere. There is only you, and the ordinary miracle that you are mine.",
+      "If I have ever made you feel otherwise — through silence, through pride, through a mistake I regret — I am sorry. You were never the difficult part. You were never the reason anything was hard. I was, sometimes, and I am working on it with the seriousness it deserves.",
       "I don't know what the next years hold for us. I don't know what days we will walk through together, or what hard things will arrive uninvited, or what beautiful things will come out of nowhere and rearrange everything for the better. I don't need to know. All I need to know is this: whatever it is, I want to go through it with you.",
       "Thank you for today. Thank you for last year. Thank you for the day we first met, and the day we will celebrate ten years from now, and every small ordinary unremarkable Tuesday in between. Thank you for being patient with every version of me I have ever been, and every version I am still on my way to becoming.",
     ],
@@ -446,9 +474,10 @@ export const privateContent: PrivateConfig = {
   },
   finalMessage: {
     paragraphs: [
+      "You are one of the best things that ever happened to me.",
       "And this isn't the end of our story.",
       "This is just another chapter.",
-      "Happy Birthday, My Woman.",
+      "Happy Birthday, My Woman. I hope today is slow, and sweet, and impossible to forget.",
     ],
     finalLine: "I love you.",
     closing:
@@ -456,7 +485,7 @@ export const privateContent: PrivateConfig = {
     media: {
       ...pvtFit("IMG-20260111-WA0011", 810, 1080, 1600),
       type: "image",
-      alt: "The last photograph of us that I will include today. For now.",
+      alt: "The most recent photograph of you that I will include today. For now.",
     },
   },
   // The two-of-us track. Only ever loaded on the authenticated /our-story route.

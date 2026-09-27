@@ -15,26 +15,12 @@ export interface PublicPhoto extends MediaAsset {
   credit?: string;
 }
 
-export interface FunnyMoment {
-  id: string;
-  emoji: string;
-  title: string;
-  body: string;
-  image?: MediaAsset;
-  imageAlt?: string;
-}
-
-export interface FavoriteThing {
-  emoji: string;
-  label: string;
-  note?: string;
-}
-
 export interface HeroContent {
   eyebrow: string;
   greeting: string;
   tagline: string;
   message: string[];
+  signOff?: string;
   ctaPrimary: string;
   ctaSecondary?: string;
   portrait: MediaAsset & { alt: string };
@@ -134,16 +120,6 @@ export interface SlideshowContent {
   title: string;
 }
 
-export interface FunnyMomentsContent {
-  eyebrow: string;
-  title: string;
-}
-
-export interface FavoriteThingsContent {
-  eyebrow: string;
-  title: string;
-}
-
 export interface UnlockGateContent {
   badge: string;
   title: string;
@@ -169,14 +145,29 @@ export interface MusicConfig {
   callToAction: string;
 }
 
+export interface WishesContent {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  nameLabel: string;
+  namePlaceholder: string;
+  messageLabel: string;
+  messagePlaceholder: string;
+  submitLabel: string;
+  submittingLabel: string;
+  emptyState: string;
+  countLabel: (count: number) => string;
+  successLabel: string;
+  errorLabel: string;
+  tooLongLabel: string;
+  refreshLabel: string;
+}
+
 export interface PublicConfig {
   hero: HeroContent;
   slideshow: SlideshowContent;
   publicPhotos: PublicPhoto[];
-  funnyMoments: FunnyMomentsContent;
-  funnyMomentCards: FunnyMoment[];
-  favoriteThings: FavoriteThingsContent;
-  favoriteThingCards: FavoriteThing[];
+  wishes: WishesContent;
   privateTeaser: {
     eyebrow: string;
     heading: string;

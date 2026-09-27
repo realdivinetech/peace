@@ -31,6 +31,7 @@ export const publicContent: PublicConfig = {
       "You are one of those people who makes everything around you easier. The jokes land better, the day feels lighter, and nobody is ever really bored when you are in the room.",
       "So I hope today is slow and good to you. Good food, good company, quiet corners when you want them, and a year ahead that is kinder than the last one.",
     ],
+    signOff: "From Love to You",
     ctaPrimary: "Take A Look",
     ctaSecondary: "Keep Scrolling",
     portrait: {
@@ -45,117 +46,80 @@ export const publicContent: PublicConfig = {
   publicPhotos: [
     {
       id: "p1",
-      ...pub("IMG-20251104-WA0018", 1200, 1500),
-      alt: "A smile that takes up the whole frame.",
-      caption: "Straight out of a good day.",
+      ...pub("IMG-20250928-WA0003", 1200, 1500),
+      alt: "A portrait that needs no introduction.",
+      caption: "Look at you.",
     },
     {
       id: "p2",
-      ...pub("IMG-20251228-WA0014", 1200, 1500),
-      alt: "A candid one that still looks good.",
-      caption: "No one warned you I was taking this.",
+      ...pub("IMG-20260313-WA0031", 1200, 1500),
+      alt: "You in your purple, gold headwrap, all smile.",
+      caption: "Dressed like the day mattered.",
     },
     {
       id: "p3",
-      ...pub("IMG-20251009-WA0016", 1200, 1500),
-      alt: "A quieter one.",
-      caption: "The quiet version of you.",
-    },
-    {
-      id: "p4",
-      ...pub("IMG-20251010-WA0028", 1200, 1500),
-      alt: "This one deserves a frame.",
-      caption: "Look at this face.",
-    },
-    {
-      id: "p5",
-      ...pub("IMG-20250824-WA0076", 1200, 1500),
+      ...pub("IMG-20250928-WA0006", 1200, 1500),
       alt: "Laughing the way only you laugh.",
       caption: "Laughter that rearranges the room.",
     },
     {
+      id: "p4",
+      ...pub("IMG-20250928-WA0004", 1200, 1500),
+      alt: "Half profile, full presence.",
+      caption: "Look at that profile.",
+    },
+    {
+      id: "p5",
+      ...pub("IMG-20260712-WA0011", 1200, 1500),
+      alt: "A candid one that still looks good.",
+      caption: "No one warned you I was taking this.",
+    },
+    {
       id: "p6",
-      ...pub("IMG-20251010-WA0021", 1200, 1500),
-      alt: "The camera barely caught this one.",
-      caption: "Barely caught, kept anyway.",
+      ...pub("IMG-20260301-WA0011", 1200, 1500),
+      alt: "In green, outside, mid-stride.",
+      caption: "The green was a good idea.",
+    },
+    {
+      id: "p7",
+      ...pub("IMG-20260823-WA0003", 1200, 1500),
+      alt: "Casual, confident, unbothered.",
+      caption: "Off duty and still the best in the room.",
+    },
+    {
+      id: "p8",
+      ...pub("IMG-20250928-WA0001", 1200, 1500),
+      alt: "Full length, blue gown, holding the night together.",
+      caption: "Here's to another year.",
     },
   ],
-  funnyMoments: {
-    eyebrow: "The Funniest Things",
-    title: "Proof that I am not making this up",
+  wishes: {
+    eyebrow: "From everyone who loves you",
+    title: "Birthday Wishes",
+    lead: "Leave a note for her. Name and message — it stays here for the rest of the day, and for everyone who opens this page after you.",
+    nameLabel: "Your name",
+    namePlaceholder: "e.g. Tolu",
+    messageLabel: "Your wish",
+    messagePlaceholder: "Write something sweet…",
+    submitLabel: "Send my wish",
+    submittingLabel: "Sending…",
+    emptyState: "No wishes yet. Be the first to say something kind.",
+    countLabel: (n: number) => (n === 1 ? "1 wish" : `${n} wishes`),
+    successLabel: "Your wish is up. Thank you.",
+    errorLabel: "That didn't send. Please try once more.",
+    tooLongLabel: "A little shorter, please — under 400 characters.",
+    refreshLabel: "Refresh wishes",
   },
-  funnyMomentCards: [
-    {
-      id: "fm1",
-      emoji: "😂",
-      title: "That one time you said you weren't hungry",
-      body:
-        "You looked at the plate like you had never seen food before in your entire life. Then ordered your own. Then finished mine. We will never speak of this again except every single time I want to make you laugh.",
-      image: pub("IMG-20260104-WA0016", 800, 600),
-      imageAlt: "An empty plate that tells a full story.",
-    },
-    {
-      id: "fm2",
-      emoji: "🤣",
-      title: "Your reaction when the movie did the thing",
-      body:
-        "I knew you would react that way, and I still was not prepared. You made the exact sound you always make and I laughed so hard I nearly missed the scene. If they sold your facial expression as a mug, I would buy twelve.",
-      image: pub("IMG-20250918-WA0034", 800, 600),
-      imageAlt: "A screenshot that should be in a museum.",
-    },
-    {
-      id: "fm3",
-      emoji: "😭",
-      title: "The face you make when you lose to a child's game",
-      body:
-        "You stared at the board. You stared at the rules. You re-read the instructions. You still lost. And then you blamed the chair. I would like to formally submit this as Exhibit A in the 'the chair did nothing' court.",
-      image: pub("IMG-20250918-WA0031", 800, 600),
-      imageAlt: "Determination mixed with betrayal.",
-    },
-    {
-      id: "fm4",
-      emoji: "🥹",
-      title: "When you pretend you are not sleepy",
-      body:
-        "'I'm fine, I just need a minute.' Three seconds later your head is on someone's shoulder and your eyes are closed. You are the most predictable person in this room and it is genuinely endearing.",
-    },
-  ],
-  favoriteThings: {
-    eyebrow: "Things I Know About You",
-    title: "Yam + Egg 🍳 supremacy",
-  },
-  favoriteThingCards: [
-    {
-      emoji: "💜",
-      label: "Purple",
-      note: "The colour of the sky just after sunset, and of nearly every item you look at twice.",
-    },
-    {
-      emoji: "🍳",
-      label: "Yam + Egg",
-      note: "Not a suggestion. Not a preference. A quiet supremacy we all agreed to long ago.",
-    },
-    {
-      emoji: "🤍",
-      label: "Quiet, soft days",
-      note: "No plans, no rush, just you, the room, and the slow kind of afternoon.",
-    },
-    {
-      emoji: "🎬",
-      label: "Rewatching the same movie",
-      note: "You already know every line. That is clearly not the point.",
-    },
-  ],
   privateTeaser: {
     eyebrow: "One more thing",
-    heading: "Know My Heart",
+    heading: "A note, just for you",
     body:
-      "Everything above is the part anyone can read. The greeting, the photos, the jokes — all of it was written knowing your friends might one day see it.\n\nBut there is another page. Quieter, longer, and made without anybody else in mind. It is not in a hurry and it is not for a crowd.\n\nOnly you would know what to do with it.",
-    cta: "Enter My Heart",
+      "There is a small private note attached to this page. It is short, it is quiet, and it was written for one person only.\n\nIt needs a password. You already know it.",
+    cta: "Open The Note",
   },
   unlockGate: {
     badge: "Just for you 💜",
-    title: "Enter My Heart",
+    title: "Open The Note",
     paragraphs: [
       "Some things are not meant for everyone.",
       "There is a little more here, and it was always going to be just for you.",
@@ -169,8 +133,7 @@ export const publicContent: PublicConfig = {
   },
   // The everyone-facing track. Plays for any visitor on the public page.
   music: {
-    title: "Your Love",
-    artist: "Moses Bliss feat. Chandler Moore",
+    title: "Birthday Music",
     src: `https://res.cloudinary.com/${CLOUD}/video/upload/f_mp3,q_auto/your-love.mp3`,
     callToAction: "Tap for music",
   },

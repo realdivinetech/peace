@@ -11,15 +11,8 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  keywords: [
-    "birthday",
-    "love letter",
-    "anniversary",
-    "romantic",
-    "memories",
-    "gift",
-  ],
-  authors: [{ name: "With love" }],
+  keywords: ["birthday", "birthday wishes", "celebration", "memories", "gift"],
+  authors: [{ name: "From Love to You" }],
   openGraph: {
     type: "website",
     url: getSiteUrl().toString(),

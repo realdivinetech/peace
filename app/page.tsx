@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import PhotoSlideshow from "@/components/PhotoSlideshow";
-import FunnyMoments from "@/components/FunnyMoments";
-import FavoriteThings from "@/components/FavoriteThings";
+import WishesBox from "@/components/WishesBox";
 import PrivateTeaser from "@/components/PrivateTeaser";
 import MusicPlayer from "@/components/MusicPlayer";
 import { publicContent } from "@/content/public";
@@ -24,9 +23,7 @@ export default function Home() {
 
       <PhotoSlideshow />
 
-      <FunnyMoments />
-
-      <FavoriteThings />
+      <WishesBox />
 
       <PrivateTeaser />
 
