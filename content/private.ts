@@ -188,14 +188,14 @@ export const privateContent: PrivateConfig = {
           photos: [
             {
               id: "lt-1",
-              ...pvtFit("IMG-20251104-WA0017", 1920, 2560),
+              ...pvtFit("IMG-20250928-WA0119", 1927, 2560),
               alt: "A small, perfect ordinary moment.",
               caption: "My favourite kind of memory.",
               category: "random",
             },
             {
               id: "lt-2",
-              ...pvtFit("IMG-20251104-WA0016", 1920, 2560),
+              ...pvtFit("IMG-20251010-WA0024", 810, 1080),
               alt: "A candid nobody was ready for.",
               caption: "You had no idea I was looking.",
               category: "random",
