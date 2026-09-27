@@ -15,56 +15,72 @@ interface MusicPlayerProps {
 export default function MusicPlayer({ music }: MusicPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
-  const { playing, started, expanded, setPlaying, setStarted, setExpanded } =
-    useMusic();
+  const {
+    playing,
+    started,
+    expanded,
+    muted,
+    setPlaying,
+    setStarted,
+    setExpanded,
+    setMuted,
+  } = useMusic();
 
   // Keep React state in sync with the element, which is the source of truth for
-  // playback (it can also be paused from the OS/browser media controls).
+  // playback (it can also be paused or muted from the OS/browser media controls).
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
     const onPlay = () => setPlaying(true);
     const onPause = () => setPlaying(false);
     const onEnded = () => setPlaying(false);
+    const onVolumeChange = () => setMuted(audio.muted);
     audio.addEventListener("play", onPlay);
     audio.addEventListener("pause", onPause);
     audio.addEventListener("ended", onEnded);
+    audio.addEventListener("volumechange", onVolumeChange);
     return () => {
       audio.removeEventListener("play", onPlay);
       audio.removeEventListener("pause", onPause);
       audio.removeEventListener("ended", onEnded);
+      audio.removeEventListener("volumechange", onVolumeChange);
     };
-  }, [setPlaying]);
+  }, [setPlaying, setMuted]);
 
   const transition = shouldReduceMotion
     ? { duration: 0 }
     : { type: "spring" as const, stiffness: 380, damping: 30 };
 
-  // Browsers refuse audible autoplay until the visitor has interacted with the
-  // page, so a true "plays on load" is impossible for a cold visit on any
-  // browser. Two things are true at once, though: the visitor usually taps
-  // straight away, and on Android a gesture-less play() is allowed to "succeed"
-  // as muted playback — which shows as "Playing" with no sound. So the rule is:
-  // never attempt playback without a real gesture, and never stop retrying until
-  // one succeeds. The listeners are never consumed by a failure, because a
-  // scroll and a Safari pointerdown are not activation triggers — only the
-  // pointerup/touchend/click/keydown that follows them is.
-  const startPlayback = useCallback(async () => {
-    const audio = audioRef.current;
-    if (!audio) return false;
-    try {
-      await audio.play();
-      setStarted(true);
-      setPlaying(true);
-      return true;
-    } catch {
-      return false;
-    }
-  }, [setStarted, setPlaying]);
+  // No browser will play *audible* media before the visitor has interacted with
+  // the page — that rule is not ours to bypass. What we can do is never let the
+  // music be stopped: it starts on load, muted, which every browser permits
+  // outright, and the first real gesture lifts the mute. So the track is genuinely
+  // running from the first second and sound arrives the moment she touches
+  // anything, with no button to find.
+  //
+  // The gesture listeners must survive failed attempts: a scroll, and a
+  // pointerdown, are not activation triggers — only the pointerup / touchend /
+  // click / keydown that follows one is.
+  const startPlayback = useCallback(
+    async (audible: boolean) => {
+      const audio = audioRef.current;
+      if (!audio) return false;
+      if (audible) audio.muted = false;
+      try {
+        await audio.play();
+        setStarted(true);
+        setPlaying(true);
+        return true;
+      } catch {
+        return false;
+      }
+    },
+    [setStarted, setPlaying]
+  );
 
   // Explicit "tap to begin our song" step: starts playback and opens the card.
   const start = useCallback(async () => {
-    if (await startPlayback()) {
+    if (await startPlayback(true)) {
       setExpanded(true);
     }
   }, [startPlayback, setExpanded]);
@@ -78,6 +94,7 @@ export default function MusicPlayer({ music }: MusicPlayerProps) {
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
+    setMuted(audio.muted);
     if (audio.paused) {
       setStarted(false);
       setPlaying(false);
@@ -85,18 +102,13 @@ export default function MusicPlayer({ music }: MusicPlayerProps) {
       setStarted(true);
       setPlaying(true);
     }
-  }, [music.src, setStarted, setPlaying]);
+  }, [music.src, setStarted, setPlaying, setMuted]);
 
   useEffect(() => {
-    if (started) return;
     const audio = audioRef.current;
     if (!audio) return;
 
     let cancelled = false;
-    const attempt = async () => {
-      if (cancelled) return;
-      if (await startPlayback()) detach();
-    };
 
     const events = [
       "pointerdown",
@@ -105,23 +117,41 @@ export default function MusicPlayer({ music }: MusicPlayerProps) {
       "keydown",
       "click",
     ] as const;
-    const begin = () => void attempt();
     const opts = { passive: true } as const;
     function detach() {
       cancelled = true;
-      for (const event of events) window.removeEventListener(event, begin);
+      for (const event of events) window.removeEventListener(event, onGesture);
     }
-    for (const event of events) window.addEventListener(event, begin, opts);
+    function onGesture() {
+      if (cancelled) return;
+      const el = audioRef.current;
+      if (!el) return;
+      if (el.paused) {
+        // Muted autoplay was refused (rare) — start it properly, with sound.
+        void startPlayback(true);
+        return;
+      }
+      // Already running: lift the mute so the music becomes audible.
+      el.muted = false;
+      setMuted(false);
+      detach();
+    }
+    for (const event of events) window.addEventListener(event, onGesture, opts);
 
-    // Start on arrival ONLY when this document was already activated — i.e. the
-    // visitor got here by tapping through the site, so playback is genuinely
-    // allowed. A cold load is deliberately left silent: on Android a gesture-less
-    // play() is allowed to "succeed" as muted playback, which leaves the track
-    // reporting "Playing" with no sound until someone hits pause then play.
-    if (navigator.userActivation?.hasBeenActive) void attempt();
+    // Arrived by tapping through the site, so this document is already activated
+    // and audible playback is genuinely allowed straight away.
+    if (navigator.userActivation?.hasBeenActive) {
+      void startPlayback(true);
+    } else {
+      // A cold load goes out muted. Asking for audible playback here is what
+      // left Android "playing" in silence, so it is never asked for.
+      audio.muted = true;
+      setMuted(true);
+      void startPlayback(false);
+    }
 
     return detach;
-  }, [started, startPlayback]);
+  }, [music.src, startPlayback, setMuted]);
 
   const handlePillClick = useCallback(() => {
     if (started) {
@@ -135,6 +165,8 @@ export default function MusicPlayer({ music }: MusicPlayerProps) {
     const audio = audioRef.current;
     if (!audio) return;
     if (audio.paused) {
+      // Hitting play is always a deliberate act, so it always wants sound.
+      audio.muted = false;
       try {
         await audio.play();
       } catch {
@@ -171,13 +203,21 @@ export default function MusicPlayer({ music }: MusicPlayerProps) {
               onClick={handlePillClick}
               type="button"
               aria-label={
-                started ? "Open music player" : `Play ${music.title}`
+                started
+                  ? muted
+                    ? "Music is playing quietly. Tap anywhere for sound"
+                    : "Open music player"
+                  : `Play ${music.title}`
               }
               className="group flex min-h-[44px] items-center gap-2 rounded-full bg-cream/95 px-4 py-2.5 text-sm font-medium text-purple-900 shadow-romantic ring-1 ring-purple-300/40 backdrop-blur-sm transition-shadow hover:shadow-soft focus-visible:ring-2 focus-visible:ring-purple-700 focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
             >
               <Music className="h-4 w-4 text-purple-700" aria-hidden="true" />
               <span className="max-w-[46vw] truncate sm:max-w-[200px]">
-                {started ? music.title : music.callToAction}
+                {started
+                  ? muted
+                    ? "Tap for sound"
+                    : music.title
+                  : music.callToAction}
               </span>
               {started && playing && (
                 <Volume2
@@ -209,7 +249,11 @@ export default function MusicPlayer({ music }: MusicPlayerProps) {
                   {music.title}
                 </p>
                 <p className="mt-0.5 truncate text-xs leading-tight text-purple-900/60">
-                  {playing ? "Playing…" : "Paused"}
+                  {playing
+                    ? muted
+                      ? "Playing quietly · tap for sound"
+                      : "Playing…"
+                    : "Paused"}
                   {music.artist ? ` · ${music.artist}` : ""}
                 </p>
               </div>

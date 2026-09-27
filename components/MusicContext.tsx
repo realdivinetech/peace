@@ -19,9 +19,12 @@ export type MusicContextValue = {
   playing: boolean;
   started: boolean;
   expanded: boolean;
+  /** True while the track is running silently, waiting for the first gesture. */
+  muted: boolean;
   setPlaying: (v: boolean) => void;
   setStarted: (v: boolean) => void;
   setExpanded: (v: boolean) => void;
+  setMuted: (v: boolean) => void;
 };
 
 const MusicContext = createContext<MusicContextValue | undefined>(undefined);
@@ -30,10 +33,20 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const [muted, setMuted] = useState(true);
 
   return (
     <MusicContext.Provider
-      value={{ playing, started, expanded, setPlaying, setStarted, setExpanded }}
+      value={{
+        playing,
+        started,
+        expanded,
+        muted,
+        setPlaying,
+        setStarted,
+        setExpanded,
+        setMuted,
+      }}
     >
       {children}
     </MusicContext.Provider>
