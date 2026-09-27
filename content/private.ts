@@ -311,8 +311,8 @@ export const privateContent: PrivateConfig = {
             },
             {
               id: "r4",
-              ...pvtFit("IMG-20250824-WA0055", 1080, 810),
-              alt: "A funny moment I would never delete.",
+              ...pvtFit("IMG-20250824-WA0071", 810, 1080),
+              alt: "A moment I would never delete.",
               caption: "You have never been more you than you were in this exact frame.",
               category: "funny",
             },
@@ -344,9 +344,9 @@ export const privateContent: PrivateConfig = {
               id: "v2",
               title: "You laughing",
               caption: "My favourite sound on purpose.",
-              src: videoUrl("VID-20260104-WA0018"),
-              poster: videoPoster("VID-20260104-WA0018", 720, 1280),
-              durationLabel: "0:31",
+              src: videoUrl("VID_20250928_145005"),
+              poster: videoPoster("VID_20250928_145005", 1080, 1920),
+              durationLabel: "0:15",
             },
             {
               id: "v3",
