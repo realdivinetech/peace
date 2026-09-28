@@ -6,8 +6,10 @@ import "swiper/css/navigation";
 import "swiper/css/effect-fade";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperType } from "swiper";
 import { Autoplay, Pagination, Navigation, EffectFade } from "swiper/modules";
 import { publicContent } from "@/content/public";
 
@@ -16,6 +18,19 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 export default function PhotoSlideshow() {
   const { publicPhotos, slideshow } = publicContent;
   const reduce = useReducedMotion();
+  const scopeRef = useRef<HTMLDivElement>(null);
+  const swiperRef = useRef<SwiperType | null>(null);
+  const inView = useInView(scopeRef, { amount: 0.35, once: true });
+
+  useEffect(() => {
+    const swiper = swiperRef.current;
+    if (!swiper?.autoplay) return;
+    if (inView) {
+      swiper.autoplay.start();
+    } else {
+      swiper.autoplay.stop();
+    }
+  }, [inView]);
 
   const reveal = (delay: number) =>
     reduce
@@ -47,11 +62,15 @@ export default function PhotoSlideshow() {
           </motion.h2>
         </div>
 
-        <motion.div {...reveal(0.25)} className="relative max-w-3xl mx-auto">
+        <motion.div ref={scopeRef} {...reveal(0.25)} className="relative max-w-3xl mx-auto">
           <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-purple-200/50 via-lavender-soft/30 to-gold-soft/30 blur-2xl opacity-60" />
           <div className="relative">
             <Swiper
               modules={[Autoplay, Pagination, Navigation, EffectFade]}
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper;
+                swiper.autoplay?.stop();
+              }}
               loop={true}
               autoplay={{
                 delay: 5200,
