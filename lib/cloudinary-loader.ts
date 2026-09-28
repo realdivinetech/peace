@@ -58,12 +58,38 @@ export default function cloudinaryLoader({
 
   if (!publicId) return src;
 
-  const transforms = [
-    `w_${Math.round(width)}`,
-    `q_${quality ?? "auto"}`,
-    "f_auto",
-    "fl_progressive.sanitize",
-  ].join(",");
+  // A Cloudinary URL packs every parameter into one comma-separated path
+  // segment (`w_810,h_1013,c_pad,…`), so the segment has to be split again
+  // before its parameters can be read back.
+  const sourceParams = new Map<string, string>();
+  for (const segment of tail.slice(0, idStart)) {
+    for (const token of segment.split(",")) {
+      const split = token.indexOf("_");
+      if (split === -1) continue;
+      sourceParams.set(token.slice(0, split), token.slice(split + 1));
+    }
+  }
 
-  return `https://${url.hostname}/${prefix}/${transforms}/${publicId}`;
+  const targetWidth = Math.round(width);
+  const transforms = [`w_${targetWidth}`];
+
+  // Pad requests keep their aspect ratio and their padding colour: the source
+  // declares the box it was padded into (`w_`/`h_`), and each responsive
+  // variant scales that box rather than dropping it. Without this the artwork
+  // would fall back to width-only delivery and be cropped in the browser —
+  // which is exactly what padding is there to prevent.
+  const sourceWidth = Number(sourceParams.get("w"));
+  const sourceHeight = Number(sourceParams.get("h"));
+  const isPadded = sourceParams.get("c") === "pad";
+  if (isPadded && sourceWidth > 0 && sourceHeight > 0) {
+    transforms.push(`h_${Math.round((targetWidth * sourceHeight) / sourceWidth)}`);
+    transforms.push("c_pad");
+    transforms.push(`b_${sourceParams.get("b") || "auto"}`);
+  }
+
+  transforms.push(`q_${quality ?? "auto"}`);
+  transforms.push("f_auto");
+  transforms.push("fl_progressive.sanitize");
+
+  return `https://${url.hostname}/${prefix}/${transforms.join(",")}/${publicId}`;
 }

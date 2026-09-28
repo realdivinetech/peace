@@ -20,6 +20,18 @@ const pub = (
   height: h,
 });
 
+/**
+ * Builds a Cloudinary delivery URL that *pads* into the same 4:5 box instead of
+ * cropping it. Designed artwork — birthday posters with type set into the
+ * corners — keeps every word visible, with `b_auto` matching the padding to the
+ * artwork's dominant colour so the letterboxing reads as part of the design.
+ */
+const poster = (publicId: string, w = 810, h = 1013): MediaAsset => ({
+  src: `https://res.cloudinary.com/${CLOUD}/image/upload/w_${w},h_${h},c_pad,b_auto,q_85,f_auto,fl_progressive.sanitize/${publicId}`,
+  width: w,
+  height: h,
+});
+
 export const publicContent: PublicConfig = {
   hero: {
     eyebrow: "Today, the world celebrates you",
@@ -45,6 +57,30 @@ export const publicContent: PublicConfig = {
     title: "You always show up smiling",
   },
   publicPhotos: [
+    {
+      id: "n1",
+      ...poster("IMG-20260927-WA0010"),
+      alt: "A gold birthday poster: you in your yellow tee, pushing your glasses up between sunflowers, with birthday banners down the side.",
+      caption: "God’s gift. Best friend. Partner.",
+    },
+    {
+      id: "n2",
+      ...poster("IMG-20260927-WA0011"),
+      alt: "A magenta poster for World Ayomide’s Day, your portrait in colour above a smaller black-and-white one.",
+      caption: "The whole day is yours.",
+    },
+    {
+      id: "n3",
+      ...poster("IMG-20260927-WA0012"),
+      alt: "A white and gold poster reading Celebrating a Special Day, with you and an older woman side by side above a birthday message.",
+      caption: "Celebrating a special day.",
+    },
+    {
+      id: "n4",
+      ...poster("IMG-20260927-WA0013"),
+      alt: "A soft floral poster: your portrait above the words Peace Ayomide, with a smaller full-length shot of you beneath.",
+      caption: "Happy birthday, Peace.",
+    },
     {
       id: "p01",
       ...pub("IMG-20260927-WA0001", 810, 1013),
@@ -140,6 +176,54 @@ export const publicContent: PublicConfig = {
       ...pub("IMG-20250928-WA0001", 1200, 1500),
       alt: "Full length, blue gown, holding the night together.",
       caption: "Here’s to another year.",
+    },
+    {
+      id: "e1",
+      ...pub("89049208b6334ab982191feca91a774a", 810, 1013),
+      alt: "A black-and-white street selfie: cap pulled down, braids out, the road behind you.",
+      caption: "Still the best thing on this street.",
+    },
+    {
+      id: "e2",
+      ...pub("IMG-20250916-WA0001", 810, 1013),
+      alt: "Full length beside the car, navy blazer over a white shirt, red earth and a wide cloudy sky.",
+      caption: "Dressed and somewhere to be.",
+    },
+    {
+      id: "e3",
+      ...pub("IMG-20250916-WA0002", 810, 1013),
+      alt: "A close smile in a printed headwrap and striped top, warm wall behind.",
+      caption: "Warm wall, warmer smile.",
+    },
+    {
+      id: "e4",
+      ...pub("IMG-20250928-WA0108", 810, 1013),
+      alt: "Chin propped on your hand at the table, a plate in front of you and a grin you can hear.",
+      caption: "Good food, better company.",
+    },
+    {
+      id: "e5",
+      ...pub("IMG-20260111-WA0016", 810, 1013),
+      alt: "Close-up and laughing, headwrap on, braids falling over your shoulder.",
+      caption: "Laugh like that again.",
+    },
+    {
+      id: "e6",
+      ...pub("IMG-20260111-WA0006", 810, 1013),
+      alt: "A soft smile against the wall, headwrap tied high and one hand half raised.",
+      caption: "Caught between poses.",
+    },
+    {
+      id: "e7",
+      ...pub("IMG-20251228-WA0010", 810, 1013),
+      alt: "Grinning in a white headwrap, beaded braids down, warm wall behind.",
+      caption: "Radiant, as usual.",
+    },
+    {
+      id: "e8",
+      ...pub("IMG-20251228-WA0012", 810, 1013),
+      alt: "Striped top and headwrap tied up, laughing at something just off camera.",
+      caption: "Another one for the album.",
     },
   ],
   wishes: {
