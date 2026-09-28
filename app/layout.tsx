@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { MusicProvider } from "@/components/MusicContext";
-import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
+import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_NAME_FULL } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: getSiteUrl().toString(),
-    siteName: SITE_NAME,
+    siteName: SITE_NAME_FULL,
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
     locale: "en_US",
